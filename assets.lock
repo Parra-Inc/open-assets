@@ -1,51 +1,83 @@
 {
-  "version": 1,
-  "assets": {
-    "icon/icon": {
-      "exports/icon/512.png": {
-        "sourceChecksum": "sha256:6ee6b520f2c0e5eea9b7efca53119250c48a40ba4c866cc9c373ad22404ade33",
-        "outputPath": "exports/icon/512.png",
-        "exportedAt": "2026-07-17T01:15:46.723Z",
-        "exportChecksum": "sha256:ffb750aec0ba57f441808a890f43db987463434c3d9b3706e6b3df29a7f80c33"
-      },
-      "exports/icon/192.png": {
-        "sourceChecksum": "sha256:6ee6b520f2c0e5eea9b7efca53119250c48a40ba4c866cc9c373ad22404ade33",
-        "outputPath": "exports/icon/192.png",
-        "exportedAt": "2026-07-17T01:15:48.518Z",
-        "exportChecksum": "sha256:5cfac1fd32f37e756ebb5b48e3f1e209dc429f71773d27f54a94135d64790ee4"
-      },
-      "exports/icon/180.png": {
-        "sourceChecksum": "sha256:6ee6b520f2c0e5eea9b7efca53119250c48a40ba4c866cc9c373ad22404ade33",
-        "outputPath": "exports/icon/180.png",
-        "exportedAt": "2026-07-17T01:15:50.311Z",
-        "exportChecksum": "sha256:c2e889c0963c3c70783c88dd0a3dc6a35bccb044ac19884b0cd0c3b960dd3140"
-      },
-      "exports/icon/32.png": {
-        "sourceChecksum": "sha256:6ee6b520f2c0e5eea9b7efca53119250c48a40ba4c866cc9c373ad22404ade33",
-        "outputPath": "exports/icon/32.png",
-        "exportedAt": "2026-07-17T01:15:52.100Z",
-        "exportChecksum": "sha256:0316f40891fffbde460b4bf5d4d11070047bea6cf3ae83dde4469f34690edf75"
-      },
-      "exports/icon/16.png": {
-        "sourceChecksum": "sha256:6ee6b520f2c0e5eea9b7efca53119250c48a40ba4c866cc9c373ad22404ade33",
-        "outputPath": "exports/icon/16.png",
-        "exportedAt": "2026-07-17T01:15:53.885Z",
-        "exportChecksum": "sha256:0112d8dcc05cfa4f5bf047cb90dbe35593a1c66148ff8b54fb1e810ed27b2b8f"
-      }
+  "lockfileVersion": 2,
+  "renderer": 1,
+  "tool": "0.6.6",
+  "fingerprint": "sha256:2257037543583c47b4d568a836f5ce2bb35f555e216b6dccfd4e5564b3eb3050",
+  "files": {
+    "assets/banner.html": "sha256:90e161acc66067d52a87db1434186ccff3aee61401efa8ae7d705e1030ea4a46",
+    "assets/icon.html": "sha256:6ee6b520f2c0e5eea9b7efca53119250c48a40ba4c866cc9c373ad22404ade33"
+  },
+  "templates": {
+    "assets/banner.html": [],
+    "assets/icon.html": []
+  },
+  "strings": {},
+  "outputs": {
+    "exports/banner/1280.png": {
+      "assets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "collection": "banner",
+      "config": "sha256:d5e8a2ceea9e0f6f1c5a7d184951cc57d4b2fc3d86a49404e217993b7736bc24",
+      "key": "sha256:9785fce8dbcb4463f08f84f8eb74d1ce7d16127bd67691f82e868cae1a73ff6b",
+      "png": "sha256:25238dbb3ffe5d07c797dfd0bdb78a62e0073ac5f091bae19487b4f016e73373",
+      "renderer": 1,
+      "source": "sha256:65dea289d5ec87e30934ceaa2b45868fade60afe7f281057313c0dfa47b0216b",
+      "strings": null,
+      "template": "banner"
     },
-    "banner/banner": {
-      "exports/banner/1280.png": {
-        "sourceChecksum": "sha256:90e161acc66067d52a87db1434186ccff3aee61401efa8ae7d705e1030ea4a46",
-        "outputPath": "exports/banner/1280.png",
-        "exportedAt": "2026-07-17T01:15:55.626Z",
-        "exportChecksum": "sha256:c59b8000c25548beae07233c0b77c093c75b75b08857236be7b71d9023238db4"
-      },
-      "public/img/banner/1280.png": {
-        "sourceChecksum": "sha256:90e161acc66067d52a87db1434186ccff3aee61401efa8ae7d705e1030ea4a46",
-        "outputPath": "public/img/banner/1280.png",
-        "exportedAt": "2026-07-17T01:15:58.254Z",
-        "exportChecksum": "sha256:c59b8000c25548beae07233c0b77c093c75b75b08857236be7b71d9023238db4"
-      }
+    "exports/icon/16.png": {
+      "assets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "collection": "icon",
+      "config": "sha256:beb318cdce2a72133b5cf1ea01da2d87cfd3cbfd5b95a420ecd1799b6e197d78",
+      "key": "sha256:5e51e85045b1c0f93c549cb36395f8af399a6e37d684c33a19dfa799431563df",
+      "png": "sha256:589667e1076e5dbafc54e2c9a6928e7dbef63877e913879ac03cfa6429485e2f",
+      "renderer": 1,
+      "source": "sha256:f06b6cb2f9f33a385157adcfe9056cc9d0a3ba0a6c5971d830b6a12ba21d3eff",
+      "strings": null,
+      "template": "icon"
+    },
+    "exports/icon/180.png": {
+      "assets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "collection": "icon",
+      "config": "sha256:99c4204e66594cc75da526e41a04e9706ba551bd510f9bf2cf428f1bec62848f",
+      "key": "sha256:a7c892af3eec7f439a5c1df648a9849914fbc3f4f206047b5c3135ae76583fe5",
+      "png": "sha256:4c86b8e2048a2b5d76cc8fe13a8dc9a22e6549477e896033b6e307a524b77919",
+      "renderer": 1,
+      "source": "sha256:f06b6cb2f9f33a385157adcfe9056cc9d0a3ba0a6c5971d830b6a12ba21d3eff",
+      "strings": null,
+      "template": "icon"
+    },
+    "exports/icon/192.png": {
+      "assets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "collection": "icon",
+      "config": "sha256:03a3b7ed7d1cb22e8c77472169ebea9110f1956e8053fe1f4e65578c606b13b5",
+      "key": "sha256:1e8078cc6f6d7cb9b1b34717320e26170559ac5584379d04e10946aaadb8f707",
+      "png": "sha256:0ec320ffa5ea9c11c0c0ba1b213b5d6c12ff52d1d5821feb9c807bd228f553bc",
+      "renderer": 1,
+      "source": "sha256:f06b6cb2f9f33a385157adcfe9056cc9d0a3ba0a6c5971d830b6a12ba21d3eff",
+      "strings": null,
+      "template": "icon"
+    },
+    "exports/icon/32.png": {
+      "assets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "collection": "icon",
+      "config": "sha256:25c3c07578124a8e2934a288336685a1c0f3c7bc0d4685c04605e1b05c8a61d5",
+      "key": "sha256:542d17e71269488ba358d31a7a4d4848b9e50816ff54f8160aac2aa9179c6ba2",
+      "png": "sha256:e99bd153a222f5ec93a6ae87e95f8e693406562bdface7575e135025727a35bb",
+      "renderer": 1,
+      "source": "sha256:f06b6cb2f9f33a385157adcfe9056cc9d0a3ba0a6c5971d830b6a12ba21d3eff",
+      "strings": null,
+      "template": "icon"
+    },
+    "exports/icon/512.png": {
+      "assets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "collection": "icon",
+      "config": "sha256:813de1e7e30693b45559fbad1bc28116789a2c23cdb19ec858665fac66f6733a",
+      "key": "sha256:b1da64f364ff6d3b83345c0cdec8a7e90ec0f2f672ff50c7b49ba6889a2cc320",
+      "png": "sha256:4fa8a6f727150a26d5bd901051e625e6a15bb1d86a0d7e672a46857038b3ec5e",
+      "renderer": 1,
+      "source": "sha256:f06b6cb2f9f33a385157adcfe9056cc9d0a3ba0a6c5971d830b6a12ba21d3eff",
+      "strings": null,
+      "template": "icon"
     }
   }
 }

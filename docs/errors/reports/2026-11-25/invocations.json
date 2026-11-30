@@ -1,0 +1,1101 @@
+{
+  "schema": "error-audit/v2",
+  "layer": "invocations",
+  "account": "b428f294c89acfbe189aa1556f15cc07",
+  "window": {
+    "from": "2026-11-23T16:17:04Z",
+    "to": "2026-11-25T16:17:04Z",
+    "days": 2
+  },
+  "capturedAt": "2026-11-25T16:17:04Z",
+  "scope": [
+    "open-assets-docs-production",
+    "open-assets-web-production"
+  ],
+  "ok": true,
+  "rows": [
+    {
+      "dimensions": {
+        "scriptName": "girl-math-web-production",
+        "scriptVersion": "ada4e3e7-6962-4312-8165-91bfb9bd1541",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 37
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-web-production",
+        "scriptVersion": "f67958d9-0d8c-4493-9644-b8e9a71d77ca",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 390
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "revenue-hog-app-production",
+        "scriptVersion": "cfae705c-2412-4ac8-ad65-0c4a634dba49",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1974
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-app-production",
+        "scriptVersion": "4f756efe-faef-401d-a45d-ef8f5b44d5ea",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 54
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-site-production",
+        "scriptVersion": "dd0d528d-de2a-4753-9492-a89d70e1857a",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 7028
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-web-production",
+        "scriptVersion": "f67958d9-0d8c-4493-9644-b8e9a71d77ca",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 5749
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-production",
+        "scriptVersion": "a47499e8-9b3d-4590-8a5b-ba64d2ae7197",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 22922
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-og-production",
+        "scriptVersion": "0a187ce5-7c5a-444a-8961-53fee2e6b7f8",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 358
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-ideas",
+        "scriptVersion": "792e9e03-40fc-4847-82d8-cee908cc6d01",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 2
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-marketing-production",
+        "scriptVersion": "27cd3193-3930-4a1a-a31e-8ca969c8ccfe",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 2407
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "encore-web-production",
+        "scriptVersion": "7c15da1f-d48b-43d0-93bb-3f008b47a23c",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 3279
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "cigar-journal-web-production",
+        "scriptVersion": "2e80df2e-dc44-42cb-a60a-afd2f7bac8e2",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 168
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "revenue-hog-web-production",
+        "scriptVersion": "cc06deb4-83a6-4270-a485-4070beca31f6",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 4
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "car-notes-web-production",
+        "scriptVersion": "96b8877a-b7e8-42c7-b152-71adc91bf489",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 2933
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-app-production",
+        "scriptVersion": "7befa1be-018b-4b8d-85ef-637f91ef56ef",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 259
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-auth-production",
+        "scriptVersion": "a43f15ef-c7c3-4ab2-a5d3-0e37c78d1d3e",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1776
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-admin-production",
+        "scriptVersion": "4045bd29-66f2-4278-9735-2481b334c2d9",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 10
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "no-context-web-production",
+        "scriptVersion": "35a384f0-ef4d-4bdd-92d7-2a089f273713",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 35
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "claude-drops-business-production",
+        "scriptVersion": "fc8a1714-d373-4707-8085-922445481778",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1626
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-admin-production",
+        "scriptVersion": "4045bd29-66f2-4278-9735-2481b334c2d9",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 4
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "parra-web-production",
+        "scriptVersion": "9dfbff50-bf3b-4771-9488-6cb566a47929",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 9394
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-mcp-production",
+        "scriptVersion": "249d2654-6d4d-4a67-8ee2-f29337e4def0",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 213
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "revenue-hog-marketing-production",
+        "scriptVersion": "254f106f-455b-4769-811c-a65145ba5aeb",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 2420
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "glp-done-web-production",
+        "scriptVersion": "2034232a-4ede-4c0a-9bac-23f43499f865",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 37
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "fantasy-draft-order-web-production",
+        "scriptVersion": "7891d472-e118-479e-aad2-da54e2554214",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 8
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-og-production",
+        "scriptVersion": "0a187ce5-7c5a-444a-8961-53fee2e6b7f8",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "better-header-web-production",
+        "scriptVersion": "72c70792-cf60-4150-b814-8f89d4d53ede",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 13
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-sites-production",
+        "scriptVersion": "c2102a40-6977-4829-872d-c6d68e84b33a",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 16
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "livestock-tracker-web-production",
+        "scriptVersion": "139a7b0a-ad00-449c-ad1b-3d771cf4d094",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 188
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "revenue-hog-web-production",
+        "scriptVersion": "cc06deb4-83a6-4270-a485-4070beca31f6",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 3546
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-admin-production",
+        "scriptVersion": "d7f1308d-9817-4c41-819e-a9addd74f164",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 207
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "cf-error-watch",
+        "scriptVersion": "00ae7203-29be-489b-ad0b-779115df5bf8",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 192
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "bleeping-swift-web-production",
+        "scriptVersion": "b37b18b2-8302-4633-b21f-e577ee8f1828",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 19944
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-production",
+        "scriptVersion": "a47499e8-9b3d-4590-8a5b-ba64d2ae7197",
+        "status": "scriptThrewException"
+      },
+      "sum": {
+        "errors": 2,
+        "requests": 2
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "skipper-web-production",
+        "scriptVersion": "5e011ca5-e6c6-4861-b03b-f29f4f807161",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 227
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-marketing-production",
+        "scriptVersion": "03fceca4-c35d-4f24-86d9-ca7f09ca8134",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 762
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "glp-done-web-production",
+        "scriptVersion": "2034232a-4ede-4c0a-9bac-23f43499f865",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 5751
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-processor-production",
+        "scriptVersion": "624942d3-b5e5-40b6-ad3e-c92dc9f22d9c",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 96
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "claude-drops-web-production",
+        "scriptVersion": "f29387bc-1bc3-4e5b-ab3b-db004c9b86dd",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 42131
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "claude-drops-web-production",
+        "scriptVersion": "f29387bc-1bc3-4e5b-ab3b-db004c9b86dd",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 548
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "tax-days-business-production",
+        "scriptVersion": "6cd82de7-6010-4747-98ef-6ed0b4a12ce6",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 555
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "encore-web-production",
+        "scriptVersion": "7c15da1f-d48b-43d0-93bb-3f008b47a23c",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 17
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "revenue-hog-docs-production",
+        "scriptVersion": "0d79483d-4c3d-4f3e-9ce0-9f672b4ee79a",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1107
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "better-header-web-production",
+        "scriptVersion": "72c70792-cf60-4150-b814-8f89d4d53ede",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 4617
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-front-production",
+        "scriptVersion": "d1d4b5cd-01e3-41c4-8ab7-ef5deffb1d1a",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 359
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-webhooks-production",
+        "scriptVersion": "6ab73050-eab0-4491-9b24-6343d2a1b107",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 930
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "tax-days-web-production",
+        "scriptVersion": "0f17f56c-c0b6-4787-9afe-1a3b8ff69fd1",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 2
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-api-production",
+        "scriptVersion": "3b7dc993-02c7-44ca-8e0f-4d0410f3ff34",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 61
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "obs-collector",
+        "scriptVersion": "992426d7-a3ed-4d7e-9551-a571e44d7f95",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 192
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "the-playbook-web-production",
+        "scriptVersion": "8826360e-d57e-493a-a8c2-8f0a12236b59",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 189
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "firearm-maintenance-log-web-production",
+        "scriptVersion": "e52e4376-0945-46d2-a64e-c956e8c100e9",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 371
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "no-context-web-production",
+        "scriptVersion": "35a384f0-ef4d-4bdd-92d7-2a089f273713",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 4332
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "thoughtful-web-production",
+        "scriptVersion": "dfb69068-1bfb-478d-a992-12e2157d3c3d",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1104
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "notifi-web-production",
+        "scriptVersion": "e8df379b-e498-45e0-ad98-bb034f97db93",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 28
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-app-production",
+        "scriptVersion": "4f756efe-faef-401d-a45d-ef8f5b44d5ea",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1476
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "skimmer-web-production",
+        "scriptVersion": "a55504d9-7805-4894-8ff0-456cd421af56",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 6616
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-notifications-production",
+        "scriptVersion": "5f254684-a1bd-40a1-bbe1-d36561da4ce3",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 143
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-email-production",
+        "scriptVersion": "e6ddf9ce-614d-43b4-ac0d-bfc32a7258a1",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 11
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "notifi-web-production",
+        "scriptVersion": "e8df379b-e498-45e0-ad98-bb034f97db93",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 8822
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "bleeping-swift-web-production",
+        "scriptVersion": "b37b18b2-8302-4633-b21f-e577ee8f1828",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 70
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "indexnow-sync-web-production",
+        "scriptVersion": "1891ee10-c4ac-451e-a50f-b9de6bcf34c7",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 440
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "read-pr-web-production",
+        "scriptVersion": "d7eac334-62ad-4002-9245-beff7741ed6a",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 2
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "tax-days-web-production",
+        "scriptVersion": "0f17f56c-c0b6-4787-9afe-1a3b8ff69fd1",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 27381
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-auth-production",
+        "scriptVersion": "a43f15ef-c7c3-4ab2-a5d3-0e37c78d1d3e",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 8
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-production",
+        "scriptVersion": "a47499e8-9b3d-4590-8a5b-ba64d2ae7197",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 702
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-marketing-production",
+        "scriptVersion": "27cd3193-3930-4a1a-a31e-8ca969c8ccfe",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 9
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "hostbird-sites-production",
+        "scriptVersion": "c2102a40-6977-4829-872d-c6d68e84b33a",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 3
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-front-production",
+        "scriptVersion": "d1d4b5cd-01e3-41c4-8ab7-ef5deffb1d1a",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 7539
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-marketing-production",
+        "scriptVersion": "03fceca4-c35d-4f24-86d9-ca7f09ca8134",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 34634
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "open-assets-docs-production",
+        "scriptVersion": "5340cff1-c2f9-4f57-85cb-cfcc3d399ca6",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 2
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "skimmer-web-production",
+        "scriptVersion": "a55504d9-7805-4894-8ff0-456cd421af56",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 56
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "perdido-peas-web-production",
+        "scriptVersion": "340ca2eb-5d2a-41b5-8b4c-5170a1a5af7b",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 9
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "only-recipes-web-images-production",
+        "scriptVersion": "46f58193-9377-4532-9368-a301fe923abc",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 132
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "thoughtful-web-production",
+        "scriptVersion": "dfb69068-1bfb-478d-a992-12e2157d3c3d",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 67
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "read-pr-web-production",
+        "scriptVersion": "d7eac334-62ad-4002-9245-beff7741ed6a",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1505
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "fantasy-draft-order-web-production",
+        "scriptVersion": "7891d472-e118-479e-aad2-da54e2554214",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 3191
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-site-production",
+        "scriptVersion": "dd0d528d-de2a-4753-9492-a89d70e1857a",
+        "status": "responseStreamDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 4
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-mcp-production",
+        "scriptVersion": "26f021d6-6c22-4eef-b779-f5ed2639ef89",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 328
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "keep-norvell-web-production",
+        "scriptVersion": "66d0b942-c01f-4bd9-a756-036c0b05f415",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1601
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "claude-drops-business-production",
+        "scriptVersion": "fc8a1714-d373-4707-8085-922445481778",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 570
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "open-assets-web-production",
+        "scriptVersion": "ff60fa52-0534-4a42-9edd-8c73e33456b5",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 943
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "open-assets-docs-production",
+        "scriptVersion": "5340cff1-c2f9-4f57-85cb-cfcc3d399ca6",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 876
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "encore-web-production",
+        "scriptVersion": "c041cd34-7954-4ef2-9c91-8bd770f4b447",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 5
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-mcp-production",
+        "scriptVersion": "26f021d6-6c22-4eef-b779-f5ed2639ef89",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 2
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-site-production",
+        "scriptVersion": "dd0d528d-de2a-4753-9492-a89d70e1857a",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 419
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "blueprint-api-production",
+        "scriptVersion": "3b7dc993-02c7-44ca-8e0f-4d0410f3ff34",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 1272
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "otel-ads",
+        "scriptVersion": "89d19c0e-1881-4179-bd9b-10c8587fec2b",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 191
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "docker-web-production",
+        "scriptVersion": "9874b133-c9d8-4ad7-873b-5e9edb157ea9",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 98
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "aircraft-maintenance-log-web-production",
+        "scriptVersion": "54dab8f6-8b64-4a77-abc1-b1afb02a51b8",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 176
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "equipment-maintenance-log-web-production",
+        "scriptVersion": "d4894773-1419-445d-bbed-07c37ee2f100",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 381
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "deductibee-web-production",
+        "scriptVersion": "ded5e8d5-f284-40d0-9b61-6b497add512d",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 6679
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "girl-math-web-production",
+        "scriptVersion": "ada4e3e7-6962-4312-8165-91bfb9bd1541",
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 201
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "revenue-hog-marketing-production",
+        "scriptVersion": "254f106f-455b-4769-811c-a65145ba5aeb",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 13
+      }
+    },
+    {
+      "dimensions": {
+        "scriptName": "parra-web-production",
+        "scriptVersion": "9dfbff50-bf3b-4771-9488-6cb566a47929",
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 9
+      }
+    }
+  ],
+  "workers": [
+    {
+      "worker": "open-assets-docs-production",
+      "requests": 878,
+      "errors": 0,
+      "statuses": {
+        "clientDisconnected": 2,
+        "success": 876
+      },
+      "versions": {
+        "5340cff1-c2f9-4f57-85cb-cfcc3d399ca6": {
+          "requests": 878,
+          "errors": 0
+        }
+      },
+      "versionless": {
+        "requests": 0,
+        "errors": 0,
+        "statuses": {},
+        "failingStatuses": {},
+        "onlyTraffic": false
+      },
+      "errorRate": 0,
+      "failingStatuses": {}
+    },
+    {
+      "worker": "open-assets-web-production",
+      "requests": 943,
+      "errors": 0,
+      "statuses": {
+        "success": 943
+      },
+      "versions": {
+        "ff60fa52-0534-4a42-9edd-8c73e33456b5": {
+          "requests": 943,
+          "errors": 0
+        }
+      },
+      "versionless": {
+        "requests": 0,
+        "errors": 0,
+        "statuses": {},
+        "failingStatuses": {},
+        "onlyTraffic": false
+      },
+      "errorRate": 0,
+      "failingStatuses": {}
+    }
+  ]
+}
