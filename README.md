@@ -432,6 +432,8 @@ Options:
 | `--fix` | - | - | Interactively fix issues (e.g. remove missing templates) |
 <!-- /docs-sync -->
 
+Besides required fields and missing files, `validate` checks that every export size has a name and positive integer dimensions, that each typed output is a known type (`xcode`, `android`, `copy-source`) with its required field, and that every `{{placeholder}}` a template uses (including inside components it includes) resolves to a value in every locale it renders. A placeholder with no value would otherwise render as the literal `{{key}}`.
+
 Returns exit code 1 if any errors are found, useful in CI pipelines.
 
 ### `open-assets check [dir]`
@@ -458,6 +460,49 @@ Options:
 <!-- /docs-sync -->
 
 Exits 1 when an input changed without a re-render, an output is not in the lock, an output file differs from the hash in the lock, or the lock was written by an older or newer Open Assets. Missing output files are fine unless `--require-outputs` is set, since `exports/` is usually gitignored.
+
+### `open-assets doctor [dir]`
+
+Diagnose the environment and the project in one pass, with a fix for every problem: Node version, the Chrome build Puppeteer will launch, `assets.json` (every `validate` check), files templates reference (fonts, images, stylesheets), fonts loaded from a remote host, and whether `assets.lock` is current. Nothing is rendered or written.
+
+```bash
+open-assets doctor          # human-readable report
+open-assets doctor --json   # { ok, failures, warnings, checks: [{ status, label, message, fix }] }
+```
+
+Options:
+
+<!-- docs-sync:cli:doctor -->
+| Flag | Env Var | Default | Description |
+|------|---------|---------|-------------|
+| `--config <path>` | `OPEN_ASSETS_CONFIG` | `assets.json` | Path to config file |
+| `--json` | - | - | Output results as JSON |
+<!-- /docs-sync -->
+
+Exits 1 only on failures (old Node, no Chrome, an invalid config, a corrupt or too-new lock). Missing referenced files, remote fonts and a stale lock are warnings, since gitignored captures are normal.
+
+### `open-assets new [template] [dir]`
+
+Scaffold a ready-to-render template into the project: its files plus a collection in `assets.json` (created if missing). Run it with no template to list them: the `init` presets (`screenshots`, `icon`, `logo`, `wordmark`, `feature-graphic`) and the [template gallery](https://open-assets.dev/templates) (`og`, `twitter`, `ipad`, `mac`, `favicon`, `play-feature-graphic`).
+
+```bash
+open-assets new                           # list templates
+open-assets new og                        # OG image collection, 3 templates
+open-assets new icon --platform ios android
+open-assets new og --id og-blog           # a second copy under another id
+```
+
+Options:
+
+<!-- docs-sync:cli:new -->
+| Flag | Env Var | Default | Description |
+|------|---------|---------|-------------|
+| `--id <id>` | - | - | Collection id to use instead of the template's |
+| `--platform <platforms...>` | - | - | Platforms for the screenshots and icon presets: ios, android, web |
+| `--config <path>` | `OPEN_ASSETS_CONFIG` | `assets.json` | Path to config file |
+<!-- /docs-sync -->
+
+`new` never overwrites a file or reuses a collection id; it exits 1 and says which.
 
 ### `open-assets add <collection|template|size> [dir]`
 
@@ -551,6 +596,7 @@ Your project needs a `assets.json` at its root. This file defines the collection
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
+| `$schema` | string | no | `https://unpkg.com/@open-assets/open-assets/schema/assets.schema.json` gives editors completion and validation (`init` and `new` add it) |
 | `version` | number | no | Manifest schema version (`1`). Recommended; not read by the CLI today |
 | `name` | string | yes | App display name |
 | `publicDir` | string | no | Directory for shared assets (auto-served by dev server) |
@@ -600,19 +646,30 @@ All collections follow the same structure. No `type` field needed.
 | `export[].label` | string | Display label |
 | `export[].size` | object | `{ width, height }`: output dimensions in pixels |
 | `export[].outFile` | string | Optional output path for this size, relative to the project directory (use .png or .jpg; other extensions get PNG bytes) |
-| `export[].type` | string | Output action type (`xcode`, `copy-source`). Entries with `type` are post-render actions, not sizes |
+| `export[].type` | string | Output action type (`xcode`, `android`, `copy-source`). Entries with `type` are post-render actions, not sizes |
 | `customExport` | object | Optional `{ defaultWidth, defaultHeight }` for custom size UI |
 | `inputs` | array | Extra files that change a render (paths with `{locale}` and `{template}` placeholders), for files a script loads that the cache cannot see |
 | `dedupeLocales` | boolean | Default `true`: locales that resolve to the same strings and files render once and are copied. Set `false` if template scripts read the exact locale |
 
 ### Output Types
 
-Export entries with a `type` field are post-render actions. They run after a collection renders, and are skipped when the collection has no size entries or when `--size`/`--locale` filters out the collection. Entries with an unknown `type` are ignored:
+Export entries with a `type` field are outputs. `xcode` and `android` are cached in `assets.lock` like any image and run even when the collection has no size entries; they are skipped when `--size`/`--locale` filters out the collection. `render` ignores an unknown `type`; `validate` reports it:
 
 | Type | Config | Description |
 |------|--------|-------------|
-| `xcode` | `{ "type": "xcode", "path": "..." }` | Render the collection's first template at its source size into the `.appiconset`, replacing `Contents.json` with a single universal iOS entry and deleting other PNG/JPG files in that folder. Not cached: it runs on every render |
+| `xcode` | `{ "type": "xcode", "path": "..." }` | Render the collection's first template at its source size into the `.appiconset`, replacing `Contents.json` with a single universal iOS entry and deleting other PNG/JPG files in that folder |
+| `android` | `{ "type": "android", "path": "app/src/main/res" }` | Render the collection's first template into `mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png` (48 to 192px). Options: `name` (default `ic_launcher`), `round: true` adds `ic_launcher_round.png` at every density, `playStore: true` adds a 512px `ic_launcher-playstore.png` |
 | `copy-source` | `{ "type": "copy-source", "format": "svg" }` | Copy source files into `exports/{collection}/` |
+
+### Shared Components
+
+Put a logo, device frame or badge in its own HTML file and include it from any template:
+
+```html
+<oa-include src="../components/device-frame.html"></oa-include>
+```
+
+The file's markup replaces the element when rendering and in the dev server. Includes nest, relative URLs inside a component (`src`, `href`, `url()`) are rewritten to work from the including template, and `{{placeholders}}` inside components are localized. Editing a component re-renders every template that includes it. Scripts inside an included file do not run; load shared scripts from the template.
 
 ### Example Collections
 
@@ -833,6 +890,7 @@ jobs:
 | Play Store | Feature graphic | `feature-graphic` | 1024 | 500 |
 | Play Store | App icon | `play-icon` | 512 | 512 |
 | Product Hunt | Gallery | `product-hunt` | 1270 | 760 |
+| Slack | App icon | `slack-app-icon` | 512 | 512 |
 | Web | OG image | `og` | 1200 | 630 |
 | Web | X / Twitter card | `twitter-card` | 1200 | 675 |
 | Web | PWA icon (large) | `pwa-512` | 512 | 512 |

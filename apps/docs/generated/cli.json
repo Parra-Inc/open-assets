@@ -309,6 +309,72 @@
     ]
   },
   {
+    "command": "doctor",
+    "usage": "open-assets doctor [options] [dir]",
+    "description": "Diagnose Node, Chrome, fonts, assets.json and assets.lock, with a fix for each",
+    "arguments": [
+      {
+        "name": "dir",
+        "description": "Project directory containing assets.json",
+        "env": null,
+        "default": "."
+      }
+    ],
+    "options": [
+      {
+        "flags": "--config <path>",
+        "description": "Path to config file",
+        "env": "OPEN_ASSETS_CONFIG",
+        "default": "assets.json"
+      },
+      {
+        "flags": "--json",
+        "description": "Output results as JSON",
+        "env": null,
+        "default": null
+      }
+    ]
+  },
+  {
+    "command": "new",
+    "usage": "open-assets new [options] [template] [dir]",
+    "description": "Scaffold a ready-to-render template (screenshots, icon, og, favicon...) into the",
+    "arguments": [
+      {
+        "name": "template",
+        "description": "Template to scaffold; omit to list them",
+        "env": null,
+        "default": null
+      },
+      {
+        "name": "dir",
+        "description": "Project directory",
+        "env": null,
+        "default": "."
+      }
+    ],
+    "options": [
+      {
+        "flags": "--id <id>",
+        "description": "Collection id to use instead of the template's",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "--platform <platforms...>",
+        "description": "Platforms for the screenshots and icon presets: ios, android, web",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "--config <path>",
+        "description": "Path to config file",
+        "env": "OPEN_ASSETS_CONFIG",
+        "default": "assets.json"
+      }
+    ]
+  },
+  {
     "command": "init",
     "usage": "open-assets init [options] [dir]",
     "description": "Scaffold a new assets.json and example assets",

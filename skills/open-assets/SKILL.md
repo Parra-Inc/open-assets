@@ -77,12 +77,17 @@ The `assets.json` at the project root defines all asset collections. All collect
 
 ### Output Types
 
-Export entries with a `type` field are post-render actions that run after every render:
+Export entries with a `type` field are outputs, cached in `assets.lock` like images:
 
 | Type | Config | Description |
 |------|--------|-------------|
 | `xcode` | `{ "type": "xcode", "path": "..." }` | Render icon and write to Xcode asset catalog |
+| `android` | `{ "type": "android", "path": "app/src/main/res", "round": true, "playStore": true }` | Render icon to `mipmap-{mdpi..xxxhdpi}/ic_launcher.png` (48 to 192px); `round` adds `_round`, `playStore` adds a 512px icon |
 | `copy-source` | `{ "type": "copy-source", "format": "svg" }` | Copy source files to export directory |
+
+Add `"$schema": "https://unpkg.com/@open-assets/open-assets/schema/assets.schema.json"` at the top of `assets.json` for editor validation.
+
+**Shared components**: put a logo, device frame or badge in its own HTML file and include it with `<oa-include src="../components/frame.html"></oa-include>`. Includes nest, relative URLs inside are rewritten, `{{placeholders}}` inside are localized, and editing one re-renders every template using it. Scripts inside components do not run.
 
 ### Example Collections
 
@@ -181,7 +186,9 @@ Export entries with a `type` field are post-render actions that run after every 
 | `open-assets dev [dir]` | Start dev server with live preview and export UI |
 | `open-assets render [dir]` | Render assets headlessly via CLI |
 | `open-assets list [dir]` | List all collections and templates in the config |
-| `open-assets validate [dir]` | Validate assets.json and check referenced files exist. Use `--fix` to interactively remove missing templates |
+| `open-assets validate [dir]` | Validate assets.json, referenced files, output types, size values, and that every `{{placeholder}}` has a value in every locale. Use `--fix` to interactively remove missing templates |
+| `open-assets doctor [dir]` | Diagnose Node, Chrome, fonts, assets.json and assets.lock, with a fix per problem. Run this first when a render fails |
+| `open-assets new [template] [dir]` | Scaffold a ready template (`screenshots`, `icon`, `og`, `twitter`, `ipad`, `mac`, `favicon`, `play-feature-graphic`...) and add its collection. No args lists them |
 | `open-assets init [dir]` | Scaffold a new assets.json and example assets |
 | `open-assets add collection [dir]` | Add a new collection (from presets or custom) |
 | `open-assets add template [dir]` | Add a new template to an existing collection |
@@ -331,7 +338,7 @@ After creating the file manually, add it to the `templates` array in the relevan
 
 ## Adding a New Collection
 
-Use `open-assets add collection` to interactively add a collection from presets or with custom dimensions and format (HTML/SVG). This creates the starter template file and updates `assets.json` automatically.
+Fastest: `open-assets new <template>` (non-interactive, e.g. `open-assets new og`). Or use `open-assets add collection` to interactively add a collection from presets or with custom dimensions and format (HTML/SVG). This creates the starter template file and updates `assets.json` automatically.
 
 Alternatively, add a new object to the `collections` array in `assets.json` manually. Each collection needs a unique `id`, a `sourceSize`, `templates`, and `export`.
 

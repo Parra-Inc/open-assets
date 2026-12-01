@@ -1,0 +1,32 @@
+---
+title: Shared components
+description: Reuse a logo, device frame or badge across templates with oa-include. Components nest, are localized, and re-render every template that includes them on change.
+---
+
+A component is a plain HTML file. Include it from any template:
+
+```html title="assets/screenshots/01-hero.html"
+<body>
+  <oa-include src="../components/device-frame.html"></oa-include>
+  <h1>{{hero_title}}</h1>
+</body>
+```
+
+```html title="assets/components/device-frame.html"
+<div class="frame">
+  <img src="img/bezel.png" alt="">
+  <oa-include src="badge.html"></oa-include>
+</div>
+```
+
+## How it works
+
+- `render` loads the template, then replaces each `<oa-include>` with the component's markup before localizing, so `{{placeholders}}` inside components are filled per locale. The dev server serves the expanded page, so previews match.
+- Includes nest up to 10 levels. A cycle or a missing file is an error that names the file.
+- Relative URLs inside a component (`src`, `href`, `poster`, CSS `url()`) are rewritten to point at the same files from the including template, so `img/bezel.png` above keeps working from any folder.
+- The render cache follows `src`, so editing a component re-renders every template that includes it, and [`validate`](/reference/cli/validate) checks placeholders inside components.
+
+## Limits
+
+- `<script>` tags inside a component do not run. Put shared scripts in a `.js` file and load it from the template.
+- Components are inlined, not shadow DOM: their CSS classes share the template's scope. Prefix class names (`.frame-`) or keep styles in the shared stylesheet.

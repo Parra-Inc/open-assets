@@ -56,6 +56,7 @@ The real file must be strict JSON (no comments).
 
 <TypeTable
   type={{
+    $schema: { type: 'string', description: 'JSON Schema URL for editor completion and validation: https://unpkg.com/@open-assets/open-assets/schema/assets.schema.json. init and new add it.' },
     version: { type: 'number', description: 'Schema version. init writes 1. Nothing in the CLI reads it.' },
     name: { type: 'string', description: 'Project name. Shown as the viewer title and the first line of list. validate fails without it.', required: true },
     collections: { type: 'Collection[]', description: 'The collections. validate fails when missing or empty; render, list and dev expect an array.', required: true },
@@ -117,10 +118,12 @@ An entry with `type` is a post-render action. Types the code handles:
 
 <TypeTable
   type={{
-    type: { type: '"xcode" | "copy-source"', description: 'Other values are ignored by render (validate prints Output: <type>).', required: true },
-    path: { type: 'string', description: 'xcode only: the .appiconset folder, relative to the project.' },
+    type: { type: '"xcode" | "android" | "copy-source"', description: 'Other values are ignored by render and reported as errors by validate.', required: true },
+    path: { type: 'string', description: 'xcode: the .appiconset folder. android: the res/ folder. Relative to the project; required for both.' },
+    round: { type: 'boolean', description: 'android only: also write <name>_round.png at every density.' },
+    playStore: { type: 'boolean', description: 'android only: also write a 512px <name>-playstore.png.' },
     format: { type: 'string', description: 'copy-source only: extension of sources to copy.', default: '"svg"' },
-    name: { type: 'string', description: 'copy-source only: output file stem when exactly one template in the collection matches format.' },
+    name: { type: 'string', description: 'copy-source: output file stem when exactly one template matches format. android: icon file stem, default ic_launcher.' },
   }}
 />
 

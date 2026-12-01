@@ -1,0 +1,58 @@
+---
+title: open-assets doctor
+description: Diagnose Node, the Chrome build Puppeteer launches, assets.json, missing fonts and files, and assets.lock in one pass, with a concrete fix for every problem.
+---
+
+<CliUsage command="doctor" />
+
+`doctor` checks everything a render depends on and prints a fix under each problem. It reads files only: nothing is rendered, written or launched.
+
+## Examples
+
+```bash
+open-assets doctor
+open-assets doctor ./marketing --config assets.staging.json
+open-assets doctor --json
+```
+
+## Options
+
+<CliOptions command="doctor" />
+
+## Checks
+
+| Check | Fails when | Warns when |
+| --- | --- | --- |
+| Node | older than 24 | |
+| Chrome | Puppeteer has no Chrome at its expected path (fix: `npx puppeteer browsers install chrome` or `PUPPETEER_EXECUTABLE_PATH`) | |
+| `assets.json` | missing, invalid JSON, or any [`validate`](/reference/cli/validate) check fails | |
+| Template files | | a file a template references (image, stylesheet, nested page) does not exist |
+| Fonts | | a font file is missing, or templates load fonts from Google Fonts, Typekit or Bunny Fonts (renders then need network) |
+| `assets.lock` | corrupt, or written by a newer Open Assets | missing, or some outputs are out of date |
+
+Missing files are warnings because gitignored inputs, such as UI-test captures, are normal; the render cache tolerates them too.
+
+## Output
+
+```text
+  open-assets 0.7.0 doctor
+
+  ✓ Node: v24.1.0
+  ✓ Chrome: /Users/me/.cache/puppeteer/chrome/.../Google Chrome for Testing
+  ✓ assets.json: 2 collection(s), no problems
+  ✓ Template files: 9 template(s), every referenced file exists
+  ! Fonts: Templates load fonts from fonts.googleapis.com; renders need network access and can change if the font host updates
+      Self-host the font files next to your templates for reproducible renders.
+  ✓ assets.lock: 36 output(s) up to date
+
+  No problems found (1 warning(s)).
+```
+
+`--json` prints `{ ok, failures, warnings, checks: [{ status, label, message, fix }] }` with `status` one of `ok`, `warn`, `fail`.
+
+## Exit codes
+
+| Code | When |
+| --- | --- |
+| 0 | No failures (warnings allowed) |
+| 1 | At least one check failed |

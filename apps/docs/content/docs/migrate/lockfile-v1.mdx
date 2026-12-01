@@ -1,0 +1,59 @@
+---
+title: Migrate from lockfile v1
+description: "Upgrade an assets.lock written by Open Assets 0.5 or earlier to v2 without re-rendering, using render --accept-existing for gitignored UI test captures."
+---
+
+Open Assets 0.6 writes `assets.lock` version 2. A v1 lock (Open Assets 0.5 and earlier) is upgraded automatically on the next `render`, and any output whose v1 checksums still match is kept without rendering. This page is the step-by-step path for a repo that already has committed images and a v1 lock. Background on the format is in [the lockfile concept page](/concepts/lockfile).
+
+## Which path you need
+
+- **Every input is in the repo** (templates, CSS, fonts, captures): follow steps 1, 2, 3a and 4. A plain `render` upgrades the lock and re-renders only what v1 would also have re-rendered.
+- **Some inputs are not in the repo**, such as screenshots captured by UI tests into a gitignored folder: follow steps 1, 2, 3b and 4. A re-render would use whatever captures happen to be on your machine, so you adopt the existing images instead.
+
+## 1. Start from a clean tree
+
+Commit or stash your work so the migration is one reviewable diff, then upgrade the CLI:
+
+```bash
+git status
+npm install --save-dev @open-assets/open-assets@latest
+```
+
+## 2. Preview the plan
+
+```bash
+npx open-assets render --dry-run
+```
+
+The dry run renders nothing and writes nothing. It lists which outputs would be kept and which would be rendered. If it plans renders you did not expect, check that the inputs on disk match the ones the images were made from.
+
+## 3a. Upgrade by rendering
+
+```bash
+npx open-assets render
+```
+
+`render` prints `Upgraded assets.lock v1 → v2, commit it.` Outputs whose pixels do not change keep their exact bytes, so `git status` should show `assets.lock` plus only the images that really changed.
+
+## 3b. Upgrade by adopting the files on disk
+
+```bash
+npx open-assets render --accept-existing
+```
+
+This records every file on disk as current, renders nothing and changes only `assets.lock`. Outputs that are missing are recorded too and are produced by the next plain `render`. Add `--dry-run` first if you want to see the list.
+
+## 4. Verify and commit
+
+```bash
+npx open-assets check .
+git add assets.lock
+git commit -m "chore(assets): upgrade assets.lock to v2"
+```
+
+`check` should exit 0. From now on, change an input and run `render` as usual: only the outputs whose inputs changed are rendered. In CI, the [GitHub Actions drift check](/ci/github-actions) fails a pull request whose lock no longer matches its inputs.
+
+## Troubleshooting
+
+- **`assets.lock was written by open-assets ... (lockfile v3)`**: a teammate or CI used a newer release. Upgrade with `npx @open-assets/open-assets@latest`.
+- **The lock is not valid JSON**: usually a merge conflict. Resolve it, or check out the version from your main branch and run step 3b again. A broken lock is an error, never silently discarded.
