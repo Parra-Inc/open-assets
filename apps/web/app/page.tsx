@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import CopyCommand from '@/components/CopyCommand'
 import HeroArt from '@/components/HeroArt'
+import JsonLd from '@/components/JsonLd'
+import { softwareApplication } from '@/lib/jsonLd'
 import Tabs from '@/components/Tabs'
 import { docsGuides, faqs, features, installCommands } from '@/data/content'
 import { liveDevApps, showcase } from '@/data/devApps'
@@ -33,21 +35,7 @@ const jsonLd = [
     description: site.description,
     publisher: { '@id': `${site.url}/#organization` },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: site.name,
-    url: site.url,
-    description: site.description,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'macOS, Linux, Windows',
-    license: 'https://opensource.org/licenses/MIT',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    downloadUrl: site.npm,
-    codeRepository: site.github,
-    sameAs: [site.github, site.npm, site.docs],
-    publisher: { '@id': `${site.url}/#organization` },
-  },
+  softwareApplication(),
 ]
 
 // A page-level `openGraph` replaces the layout's object rather than merging it
@@ -67,7 +55,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
 
       <SiteHeader home />
 

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import Faq from '@/components/Faq'
+import JsonLd from '@/components/JsonLd'
 import PageShell from '@/components/PageShell'
 import RelatedLinks from '@/components/RelatedLinks'
 import SizeTable from '@/components/SizeTable'
@@ -7,6 +8,7 @@ import { hubs } from '@/data/pages'
 import { sizePages } from '@/data/size-pages'
 import { templates } from '@/data/templates'
 import { trackAttrs } from '@/lib/analytics'
+import { howTo, installStep, softwareApplication } from '@/lib/jsonLd'
 import { pageMetadata, staticSlugs } from '@/lib/pageMeta'
 import { exportEntry, sizeByName } from '@/lib/sizes'
 import CopyButton from '@/components/CopyButton'
@@ -38,6 +40,19 @@ export default async function SizePage({ params }: { params: Promise<{ slug: str
       h1={p.h1}
       lede={<p>{p.answer}</p>}
     >
+      <JsonLd data={softwareApplication()} />
+      <JsonLd
+        data={howTo({
+          name: `How to render ${p.name} with Open Assets`,
+          description: p.summary,
+          path: `${hub.path}/${p.slug}`,
+          steps: [
+            installStep,
+            { name: 'Add the exports', text: 'Copy the exports snippet into the template entry in assets.json.', anchor: '#render' },
+            { name: 'Render every size', text: 'Run npx open-assets render to write a PNG at each size in the table.' },
+          ],
+        })}
+      />
       <section className="section" data-section="size_table">
         <div className="container">
           <SizeTable names={p.sizeNames} location={`size_${p.slug}`} />
@@ -78,7 +93,7 @@ export default async function SizePage({ params }: { params: Promise<{ slug: str
               </ul>
             </div>
           )}
-          <div className="page-block">
+          <div className="page-block" id="render">
             <h2>Render every size with Open Assets</h2>
             <pre className="code-block"><code>{snippet}</code></pre>
             <CopyButton text={snippet} event="size_copy" params={{ size_name: p.slug, location: `snippet_${p.slug}` }} label="Copy exports" className="btn btn-ghost btn-sm" />

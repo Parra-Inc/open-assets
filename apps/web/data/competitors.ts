@@ -38,6 +38,8 @@ export interface CompetitorEntry extends PageSeo {
 
 const D = 'https://docs.open-assets.dev'
 const AS_OF = '2026-11-17'
+/** Entries sourced from docs/marketing/competition/reports/2026-11-11-competitive-analysis.md. */
+const REPORT_AS_OF = '2026-11-11'
 
 const docsLinks = {
   quickStart: { href: `${D}/quick-start`, label: 'Quick start', description: 'Install the CLI and render your first screenshot.' },
@@ -274,6 +276,213 @@ export const competitors: CompetitorEntry[] = [
       { q: 'Does Open Assets have 3D device mockups?', a: 'Not built in. Templates are HTML and CSS, so you can add a device image or CSS 3D transforms yourself.' },
     ],
     related: [docsLinks.screenshots, docsLinks.ci, docsLinks.localization, sibling('koubou', 'Koubou alternative')],
+  },
+  {
+    slug: 'previewed',
+    name: 'Previewed',
+    framing: 'alternative',
+    vendorUrl: 'https://previewed.app',
+    asOf: REPORT_AS_OF,
+    price: { text: 'Lite free, Plus $9.99 one time, Pro $19 a month billed $228 a year', source: 'https://previewed.app/pricing' },
+    title: 'Previewed Alternative: Screenshots as Code | Open Assets',
+    description:
+      'A Previewed alternative for App Store screenshots: HTML templates in your git repo, rendered at every store size by a free MIT CLI that also runs in your CI.',
+    h1: 'A Previewed alternative for screenshots kept in git',
+    summary: 'A hosted 3D mockup and promo video editor versus free HTML templates rendered by a CLI from your repo.',
+    intro: [
+      'Previewed is a hosted editor for 3D device mockups, 3D animations and App Promo Videos exported as MP4. Its Lite plan is free with 2D exports at 720p, and paid plans unlock 3D, higher resolutions and video.',
+      'Open Assets takes a different route: your screenshots are HTML and CSS templates in your repo, and a free MIT licensed CLI renders every store size, locally or in CI, so the design has a source of truth you can review.',
+    ],
+    rows: [
+      { feature: 'Price', us: 'Free, MIT', them: 'Lite free, Plus $9.99 one time, Pro $19 a month' },
+      { feature: 'Where it runs', us: 'CLI on your machine or CI', them: 'Previewed editor' },
+      { feature: 'Design format', us: 'HTML and CSS templates', them: '3D and 2D device mockups in the editor' },
+      { feature: 'Video export', us: 'No, PNG only', them: 'App Promo Video as MP4, 30 fps on Plus, 60 fps on Pro' },
+      { feature: 'Free plan export', us: 'Every size, no watermark', them: 'Unlimited 2D at 720p with a CC attribution license' },
+      { feature: 'Files in git', us: 'Yes', them: 'Not mentioned' },
+      { feature: 'CI rendering', us: 'Yes', them: 'Not mentioned' },
+      { feature: 'App icons, favicons, OG images', us: 'Yes', them: 'Not mentioned' },
+    ],
+    chooseThem: [
+      'You want 3D device mockups and animations without writing any code.',
+      'You need an App Promo Video as well as still screenshots.',
+      'You prefer a visual editor to templates in files.',
+    ],
+    chooseUs: [
+      'You want screenshots defined in files you can diff, review and re-render in CI.',
+      'You want every size free, with no attribution license on the output.',
+      'You want app icons, favicons and OG images from the same project.',
+      'You want an AI coding agent to update every language in one pass.',
+    ],
+    faqs: [
+      { q: 'Is Open Assets a Previewed alternative?', a: 'Yes, for still App Store and Google Play screenshots. Previewed is a hosted mockup editor; Open Assets renders HTML and CSS templates from your repo with a free CLI.' },
+      { q: 'Does Open Assets make App Preview videos?', a: 'No. Open Assets renders PNG images only. Previewed exports App Promo Videos as MP4.' },
+      { q: 'How much does Previewed cost?', a: 'As of 2026-11-11 its pricing page listed Lite at $0, Plus at $9.99 one time and Pro at $19 a month billed $228 a year. Check their site for the current price.' },
+      { q: 'Can I run Open Assets in CI?', a: 'Yes. Run npx open-assets render in GitHub Actions or any CI. The docs include a GitHub Actions guide.' },
+    ],
+    related: [docsLinks.screenshots, docsLinks.ci, docsLinks.quickStart, sibling('rotato', 'Rotato alternative')],
+  },
+  {
+    slug: 'shots-so',
+    name: 'Shots.so',
+    framing: 'alternative',
+    vendorUrl: 'https://shots.so',
+    asOf: REPORT_AS_OF,
+    title: 'Shots.so Alternative for App Store Screenshots | Open Assets',
+    description:
+      'A Shots.so alternative built for app stores: HTML templates in git render every App Store and Google Play screenshot size, localized, with one free MIT CLI.',
+    h1: 'A Shots.so alternative for App Store screenshots',
+    summary: 'A free browser mockup generator versus a CLI that renders every store size from templates in your repo.',
+    intro: [
+      'Shots.so is a popular free browser mockup generator with device frames, 3D scenes and gradient backgrounds. Video export and watermark removal are paid features.',
+      'Open Assets is built for store listings rather than one-off mockups: HTML and CSS templates in your repo render every App Store and Google Play size in every language with a free MIT CLI.',
+    ],
+    rows: [
+      { feature: 'Price', us: 'Free, MIT', them: 'Free, with paid video export and watermark removal' },
+      { feature: 'Where it runs', us: 'CLI on your machine or CI', them: 'Browser' },
+      { feature: 'Design format', us: 'HTML and CSS templates', them: 'Device frames, 3D scenes and gradient backgrounds' },
+      { feature: 'Video export', us: 'No, PNG only', them: 'Yes, paid' },
+      { feature: 'Every store size from one design', us: 'Yes', them: 'Not mentioned' },
+      { feature: 'Localization', us: 'localizations.json with RTL', them: 'Not mentioned' },
+      { feature: 'Files in git and CI', us: 'Yes', them: 'Not mentioned' },
+    ],
+    chooseThem: [
+      'You want a quick mockup in the browser with nothing to install.',
+      'You want 3D scenes and gradient backgrounds from a visual editor.',
+      'You need a video export of the mockup.',
+    ],
+    chooseUs: [
+      'You need a full App Store and Google Play set at every required size.',
+      'You ship in several languages and want each one rendered from one template.',
+      'You want the design in files you can review and re-render in CI.',
+    ],
+    faqs: [
+      { q: 'Is Open Assets a Shots.so alternative?', a: 'For store screenshots, yes. Shots.so is a browser mockup generator; Open Assets renders complete App Store and Google Play screenshot sets from HTML templates.' },
+      { q: 'Is Shots.so free?', a: 'It has a free tier. Video export and watermark removal are paid; third party sources disagree on the exact price, so check their site.' },
+      { q: 'Does Open Assets add watermarks?', a: 'No. Open Assets is MIT licensed and renders on your machine, so the output is yours with no watermark.' },
+      { q: 'Can Open Assets localize screenshots?', a: 'Yes. One template renders in every language from localizations.json, with right to left layout and locale number formatting.' },
+    ],
+    related: [docsLinks.screenshots, docsLinks.localization, docsLinks.googlePlay, sibling('previewed', 'Previewed alternative')],
+  },
+  {
+    slug: 'rotato',
+    name: 'Rotato',
+    framing: 'alternative',
+    vendorUrl: 'https://rotato.app',
+    asOf: REPORT_AS_OF,
+    title: 'Rotato Alternative: Batch Store Screenshots | Open Assets',
+    description:
+      'A Rotato alternative for App Store screenshot sets: render every size and language in one batch from HTML templates in git, locally or in CI, with a free CLI.',
+    h1: 'A Rotato alternative for batch App Store screenshots',
+    summary: 'A Mac app for 3D mockup animation versus a CLI that batch renders store screenshots from templates in git.',
+    intro: [
+      'Rotato is a Mac app for 3D device mockups and animation, and its motion work is among the best available. It is a one-time purchase.',
+      'Open Assets solves a different problem: rendering a full store screenshot set, every size and every language, in one batch from HTML templates in your repo, on your machine or in CI.',
+    ],
+    rows: [
+      { feature: 'Price', us: 'Free, MIT', them: 'One-time purchase' },
+      { feature: 'Platform', us: 'macOS, Linux and Windows, plus CI', them: 'Mac app' },
+      { feature: 'Strength', us: 'Batch renders of store screenshot sets', them: '3D animation and motion' },
+      { feature: 'Video export', us: 'No, PNG only', them: 'Yes' },
+      { feature: 'Batch rendering', us: 'Every size and language in one command', them: 'Not mentioned' },
+      { feature: 'Files in git and CI', us: 'Yes', them: 'Not mentioned' },
+    ],
+    chooseThem: [
+      'You want polished 3D device animations for a launch video or a website.',
+      'You prefer a native Mac app with a visual editor.',
+    ],
+    chooseUs: [
+      'You need every App Store and Google Play size in every language from one design.',
+      'You want renders to run in CI on any operating system.',
+      'You want the design in files you can diff and review.',
+    ],
+    faqs: [
+      { q: 'Is Open Assets a Rotato alternative?', a: 'For App Store screenshot sets, yes. Rotato is strongest at 3D animation; Open Assets batch renders still screenshots at every store size from HTML templates.' },
+      { q: 'Can I use both?', a: 'Yes. Render a 3D device shot in Rotato, then place the image in an Open Assets template to produce every size and language.' },
+      { q: 'Does Open Assets run outside macOS?', a: 'Yes. It is a Node.js CLI that runs on macOS, Linux and Windows, and in CI such as GitHub Actions.' },
+      { q: 'Does Open Assets export video?', a: 'No. Open Assets renders PNG images only.' },
+    ],
+    related: [docsLinks.screenshots, docsLinks.ci, docsLinks.quickStart, sibling('previewed', 'Previewed alternative')],
+  },
+  {
+    slug: 'screenshotwhale',
+    name: 'ScreenshotWhale',
+    framing: 'alternative',
+    vendorUrl: 'https://screenshotwhale.com',
+    asOf: REPORT_AS_OF,
+    title: 'ScreenshotWhale Alternative: Free, Local, MIT | Open Assets',
+    description:
+      'A ScreenshotWhale alternative: Open Assets is a free MIT licensed CLI with a Claude Code skill that renders App Store screenshots locally from HTML templates.',
+    h1: 'A ScreenshotWhale alternative that runs locally',
+    summary: 'A closed source SaaS with a Claude skill versus a free, local, MIT CLI with its own agent skill.',
+    intro: [
+      'ScreenshotWhale is a closed source SaaS for App Store screenshots that offers a Claude skill, so an AI agent can drive it.',
+      'Open Assets aims at the same agent workflow from the other side: a free MIT licensed CLI and Claude Code skill that render HTML templates on your own machine, with every file kept in your repo.',
+    ],
+    rows: [
+      { feature: 'License', us: 'MIT, open source', them: 'Closed source' },
+      { feature: 'Where it runs', us: 'Your machine or CI', them: 'SaaS' },
+      { feature: 'Agent skill', us: 'Yes, npx open-assets skills', them: 'Yes, a Claude skill' },
+      { feature: 'Design format', us: 'HTML and CSS templates', them: 'Not mentioned' },
+      { feature: 'Files in git', us: 'Yes', them: 'Not mentioned' },
+      { feature: 'App icons, favicons, OG images', us: 'Yes', them: 'Not mentioned' },
+    ],
+    chooseThem: [
+      'You want a hosted service rather than a tool you run.',
+      'You prefer not to install Node.js and Chrome locally.',
+    ],
+    chooseUs: [
+      'You want a free, open source tool with no account.',
+      'You want templates and renders to stay on your machine and in your repo.',
+      'You want the same agent skill to make icons and OG images too.',
+    ],
+    faqs: [
+      { q: 'Is Open Assets a ScreenshotWhale alternative?', a: 'Yes. Both let an AI agent make App Store screenshots. Open Assets is free, MIT licensed and runs locally; ScreenshotWhale is a closed source SaaS.' },
+      { q: 'Which agents does Open Assets support?', a: 'Open Assets installs a Claude Code skill with npx open-assets skills. The CLI also works on its own, without an agent.' },
+      { q: 'How much does ScreenshotWhale cost?', a: 'Its exact pricing was not checked for this page. See their site for current plans.' },
+      { q: 'Does Open Assets need an account?', a: 'No. Install it from npm and render locally. There is no sign up and nothing is uploaded.' },
+    ],
+    related: [docsLinks.agents, docsLinks.screenshots, docsLinks.quickStart, sibling('agent-skills', 'Agent skills compared')],
+  },
+  {
+    slug: 'vercel-og',
+    name: '@vercel/og',
+    framing: 'vs',
+    vendorUrl: 'https://www.npmjs.com/package/@vercel/og',
+    asOf: REPORT_AS_OF,
+    title: 'Open Assets vs @vercel/og for OG Images | Open Assets',
+    description:
+      'Open Assets vs @vercel/og for OG images: Satori turns JSX into PNG, while Open Assets renders full HTML and CSS in Chrome to static image files in your repo.',
+    h1: 'Open Assets vs @vercel/og for OG images',
+    summary: 'JSX to PNG via Satori versus full HTML and CSS rendered in Chrome to static files.',
+    intro: [
+      '@vercel/og is the standard way to generate OG images, with over 11 million npm downloads a month. It turns JSX into PNG with Satori.',
+      'Open Assets renders full HTML and CSS in headless Chrome, so it covers fuller HTML and CSS, and it writes static files alongside your app icons and store screenshots. It is heavier to adopt, so this page compares rather than replaces.',
+    ],
+    rows: [
+      { feature: 'License', us: 'MIT', them: 'Open source' },
+      { feature: 'Renderer', us: 'Headless Chrome via Puppeteer', them: 'Satori, JSX to PNG' },
+      { feature: 'Input', us: 'HTML and CSS templates', them: 'JSX' },
+      { feature: 'Output', us: 'Static PNG files in your repo', them: 'PNG' },
+      { feature: 'Setup', us: 'Node.js plus Chrome, heavier to adopt', them: 'An npm package, lighter to adopt' },
+      { feature: 'App Store screenshots and icons', us: 'Yes', them: 'Not mentioned' },
+    ],
+    chooseThem: [
+      'You want the lightest setup for OG images.',
+      'You already write your UI in JSX.',
+    ],
+    chooseUs: [
+      'You want a fixed set of OG images designed with full HTML and CSS.',
+      'You want OG images, app icons and store screenshots from one project.',
+      'You want the rendered images committed and reviewed in git.',
+    ],
+    faqs: [
+      { q: 'Should I use Open Assets or @vercel/og?', a: 'Use @vercel/og if you want the lighter JSX based setup. Use Open Assets for a fixed set of images designed in full HTML and CSS alongside your other marketing assets.' },
+      { q: 'Why is Open Assets heavier?', a: 'It renders in headless Chrome through Puppeteer, so it needs Chrome. In return, any CSS that Chrome supports works.' },
+      { q: 'Can I use both?', a: 'Yes. For example, generate per page images with @vercel/og and design app icons, store screenshots and brand images with Open Assets.' },
+      { q: 'Is @vercel/og free?', a: 'Yes. It is an open source npm package.' },
+    ],
+    related: [docsLinks.quickStart, docsLinks.ci, { href: '/sizes', label: 'Image sizes' }, sibling('agent-skills', 'Agent skills compared')],
   },
   {
     slug: 'agent-skills',

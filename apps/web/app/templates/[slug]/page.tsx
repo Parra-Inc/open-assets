@@ -11,6 +11,7 @@ import { hubs } from '@/data/pages'
 import { site } from '@/data/site'
 import { templates } from '@/data/templates'
 import { trackAttrs } from '@/lib/analytics'
+import { howTo, installStep, softwareApplication } from '@/lib/jsonLd'
 import { pageMetadata, staticSlugs } from '@/lib/pageMeta'
 
 export const dynamicParams = false
@@ -52,6 +53,20 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
           license: 'https://opensource.org/licenses/MIT',
           image: t.variants.map((v) => `${site.url}${v.image}`),
         }}
+      />
+      <JsonLd data={softwareApplication()} />
+      <JsonLd
+        data={howTo({
+          name: `How to use the ${t.name} template`,
+          description: t.summary,
+          path: `${hub.path}/${t.slug}`,
+          steps: [
+            installStep,
+            { name: 'Copy the agent prompt', text: 'Paste the agent prompt into Claude Code, or skip this step and edit the template by hand.', anchor: '#prompt' },
+            { name: 'Add the assets.json collection', text: 'Copy the assets.json collection into your project so it lists this template and its export sizes.', anchor: '#config' },
+            { name: 'Render every size', text: 'Run npx open-assets render to write a PNG for every template at every listed size.' },
+          ],
+        })}
       />
       <section className="section" data-section="template_preview">
         <div className="container">
