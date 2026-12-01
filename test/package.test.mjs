@@ -8,6 +8,7 @@ test("the npm package stays small and includes what the dev viewer needs", () =>
   const output = JSON.parse(
     execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
       cwd: ROOT,
+      shell: process.platform === "win32", // npm is npm.cmd on Windows
       encoding: "utf-8",
       stdio: ["ignore", "pipe", "ignore"],
     })

@@ -14,11 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # windows-latest is not in the matrix yet: the lockfile, check and
-        # cache code assume POSIX paths (about 20 failures on the first run).
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    # bash on every runner (Git Bash once Windows is added).
+    # bash on every runner (Git Bash on Windows).
     defaults:
       run:
         shell: bash

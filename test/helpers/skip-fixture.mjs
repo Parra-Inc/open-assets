@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { join, relative } from "path";
+import { join, relative, posix } from "path";
 import { realpathSync } from "fs";
 import { createTmpProject } from "./tmp-project.mjs";
 import { emptyLock } from "../../lib/cache.mjs";
@@ -98,10 +98,10 @@ export function renderedPaths(dir, result) {
   const root = realpathSync(dir);
   return result.results
     .filter((r) => r.width && !r.copiedFrom)
-    .map((r) => relative(r.path.startsWith(root) ? root : dir, r.path))
+    .map((r) => relative(r.path.startsWith(root) ? root : dir, r.path).replace(/\\/g, "/"))
     .sort();
 }
 
 export function out(locale, size, template) {
-  return join("exports", "shots", locale, size, `${template}.png`);
+  return posix.join("exports", "shots", locale, size, `${template}.png`);
 }

@@ -204,7 +204,7 @@ describe("renderAssets with localizations", () => {
 
     for (const r of result.results) {
       // Path should contain the locale
-      expect(r.path).toContain(`/${r.locale}/`);
+      expect(r.path.replace(/\\/g, "/")).toContain(`/${r.locale}/`);
     }
   });
 
