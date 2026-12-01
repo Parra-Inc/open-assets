@@ -31,6 +31,8 @@ export const COMMANDS = [
   ["list"],
   ["validate"],
   ["check"],
+  ["doctor"],
+  ["new"],
   ["init"],
   ["add", "collection"],
   ["add", "template"],

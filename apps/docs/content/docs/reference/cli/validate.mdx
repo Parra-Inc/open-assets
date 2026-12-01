@@ -38,10 +38,15 @@ Pass lines start with `✓`, failures with `✗`. Messages are quoted exactly.
 | Localizations file has strings | `Collection "<id>" localizations has no strings defined` |
 | Every code in `locales` is defined | `Collection "<id>" requests locale "<code>" but it is not defined in <path>` |
 | Localizations file parses | `Collection "<id>" localizations error: <message>` |
+| Every `{{placeholder}}` a template (or a component it includes) uses has a value in every locale, after fallback | `<src> uses placeholder(s) with no value: <key> [<locale>], ...` |
+| Output `type` is `xcode`, `android` or `copy-source` | `Collection "<id>" has unknown output type "<type>" (expected one of: ...)` |
+| Output has its required field (`path` or `format`) | `Collection "<id>" <type> output is missing '<field>'` |
+| Each export size has `name` | `Collection "<id>" has an export size without 'name'` |
+| Size width and height are positive integers | `Collection "<id>" size "<name>" needs positive integer width and height` |
 
 Passing checks also print the export size count and one `Output: <type>` line per typed export entry.
 
-Not checked: `version`, export entry shapes, size values, duplicate template or size names, output config (`xcode.path`, `copy-source.format`), or assets that templates reference.
+Not checked: `version`, duplicate template or size names, or assets that templates reference (run [`doctor`](/reference/cli/doctor) for those). For editor-time checks, add the JSON Schema with `$schema` (see [/reference/manifest](/reference/manifest#root)).
 
 ## Output
 

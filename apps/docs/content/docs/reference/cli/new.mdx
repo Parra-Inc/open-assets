@@ -1,0 +1,40 @@
+---
+title: open-assets new
+description: Scaffold a ready-to-render template such as App Store screenshots, an app icon, OG image or favicon set into your project and add its collection to assets.json.
+---
+
+<CliUsage command="new" />
+
+`new` copies a template's files into the project and appends its collection to `assets.json`, creating the file (with `$schema`) when there is none. With no template name it lists what is available.
+
+## Examples
+
+```bash
+open-assets new                              # list templates
+open-assets new og                           # OG image, 3 layouts, 1200x630
+open-assets new icon --platform ios android  # icon with iOS and Android sizes
+open-assets new twitter --id launch-card     # second copy under another id
+```
+
+## Options
+
+<CliOptions command="new" />
+
+## Templates
+
+| Name | What you get | Source |
+| --- | --- | --- |
+| `screenshots` | One hero screenshot, sizes for `--platform` (default `ios`) | `init` preset |
+| `icon` | App icon, sizes for `--platform` | `init` preset |
+| `logo`, `wordmark` | Logo and wordmark at several sizes | `init` preset |
+| `feature-graphic` | One Play feature graphic | `init` preset |
+| `play-feature-graphic` | Three Play feature graphic layouts | [gallery](https://open-assets.dev/templates) |
+| `ipad`, `mac` | iPad and Mac App Store screenshots, three layouts each | gallery |
+| `og`, `twitter` | OG image and X card, three layouts each | gallery |
+| `favicon` | SVG favicon rendered to 512, 192, 180, 32 and 16, plus the SVG | gallery |
+
+Gallery templates share `assets/styles.css`; `new` copies it only when the project does not already have one.
+
+## Safety
+
+`new` never overwrites. It exits 1 without writing anything when the collection id already exists (`Pass --id <new-id> to add another copy.`) or when any file it would write exists (`Would overwrite existing file(s): ...`).

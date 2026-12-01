@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unpkg.com/@open-assets/open-assets/schema/assets.schema.json",
+  "title": "open-assets assets.json",
+  "description": "Manifest for open-assets: collections of HTML/SVG templates and the sizes and outputs they render to.",
+  "type": "object",
+  "required": ["name", "collections"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer", "const": 1, "description": "Manifest schema version." },
+    "name": { "type": "string", "minLength": 1, "description": "App display name." },
+    "publicDir": { "type": "string", "description": "Directory for shared assets, served by the dev server." },
+    "command": { "type": "string", "description": "Export command for automation tools and CI." },
+    "defaultLocalization": { "type": "string", "description": "Locale the dev server previews first." },
+    "tags": {
+      "type": "array",
+      "description": "Tag definitions for grouping collections.",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": { "id": { "type": "string" }, "label": { "type": "string" } }
+      }
+    },
+    "collections": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/collection" }
+    }
+  },
+  "$defs": {
+    "size": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "collection": {
+      "type": "object",
+      "required": ["id", "sourceSize", "templates"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Unique collection identifier (used by --collection)." },
+        "label": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "sourceSize": { "$ref": "#/$defs/size", "description": "Dimensions templates are authored at." },
+        "borderRadius": { "type": "number", "minimum": 0 },
+        "background": { "type": "string", "description": "CSS background behind the template when rendering." },
+        "localizations": { "type": "string", "description": "Path to a localizations JSON file." },
+        "locales": { "type": "array", "items": { "type": "string" } },
+        "templates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["src"],
+            "properties": {
+              "src": { "type": "string", "pattern": "\\.(html?|svg)$", "description": "HTML or SVG file, relative to the project root." },
+              "name": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "export": {
+          "type": "array",
+          "items": {
+            "if": { "required": ["type"] },
+            "then": { "$ref": "#/$defs/output" },
+            "else": { "$ref": "#/$defs/exportSize" }
+          }
+        },
+        "customExport": {
+          "type": "object",
+          "properties": {
+            "defaultWidth": { "type": "integer", "minimum": 1 },
+            "defaultHeight": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "inputs": { "type": "array", "items": { "type": "string" } },
+        "dedupeLocales": { "type": "boolean" }
+      }
+    },
+    "exportSize": {
+      "type": "object",
+      "required": ["name", "size"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "Size identifier (used by --size)." },
+        "label": { "type": "string" },
+        "size": { "$ref": "#/$defs/size" },
+        "outFile": { "type": "string", "description": "Output path relative to the project; supports {template} and {locale}." }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["type"],
+      "oneOf": [
+        {
+          "properties": {
+            "type": { "const": "xcode" },
+            "path": { "type": "string", "description": "The .appiconset folder." }
+          },
+          "required": ["type", "path"]
+        },
+        {
+          "properties": {
+            "type": { "const": "android" },
+            "path": { "type": "string", "description": "The module's res/ directory." },
+            "name": { "type": "string", "default": "ic_launcher" },
+            "round": { "type": "boolean", "description": "Also write <name>_round.png at every density." },
+            "playStore": { "type": "boolean", "description": "Also write a 512px <name>-playstore.png." }
+          },
+          "required": ["type", "path"]
+        },
+        {
+          "properties": {
+            "type": { "const": "copy-source" },
+            "format": { "type": "string" },
+            "name": { "type": "string" }
+          },
+          "required": ["type", "format"]
+        }
+      ]
+    }
+  }
+}

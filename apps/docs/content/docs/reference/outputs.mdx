@@ -8,7 +8,7 @@ Each item in a collection's `export` array is one of two kinds:
 - **Size**: no `type`. Rendered per template (and per locale).
 - **Output**: has a `type`. Runs after the collection's sizes, in array order.
 
-The code handles two output types, `xcode` and `copy-source`. Any other `type` is skipped by `render`.
+The code handles three output types, `xcode`, `android` and `copy-source`. Any other `type` is skipped by `render` and reported by `validate`. `xcode` and `android` are planned even when the collection has no sized exports.
 
 ## Sized export
 
@@ -55,13 +55,35 @@ Use `{template}` in multi-template collections and `{locale}` in localized ones,
 }
 ```
 
-`size` is `<sourceWidth>x<sourceHeight>`, so use a 1024×1024 source size. Prints `Updated: <path>`. Runs on every `render` (no cache) and from the dev export menu.
+`size` is `<sourceWidth>x<sourceHeight>`, so use a 1024×1024 source size. Prints `Updated: <path>`. Cached in `assets.lock`: it re-runs only when the template, its dependencies or the source size change. Also available from the dev export menu.
 
 <Callout type="warn">
 The PNG keeps transparency. App Store icons must be opaque, so paint a full-bleed background in the template; the collection `background` is not applied here. Also, `--template` does not change which template is used.
 </Callout>
 
 See [/guides/xcode-app-icon](/guides/xcode-app-icon).
+
+## android
+
+```json
+{ "type": "android", "path": "app/src/main/res", "round": true, "playStore": true }
+```
+
+Renders the collection's **first** template (no localization) once per mipmap density, into `path` (the module's `res/` folder, relative to the project):
+
+| File | Size |
+| --- | --- |
+| `mipmap-mdpi/ic_launcher.png` | 48×48 |
+| `mipmap-hdpi/ic_launcher.png` | 72×72 |
+| `mipmap-xhdpi/ic_launcher.png` | 96×96 |
+| `mipmap-xxhdpi/ic_launcher.png` | 144×144 |
+| `mipmap-xxxhdpi/ic_launcher.png` | 192×192 |
+
+- `name` changes the file stem (default `ic_launcher`).
+- `round: true` also writes `<name>_round.png` at every density.
+- `playStore: true` also writes a 512×512 `<name>-playstore.png` directly in `path`.
+- The collection `background` is applied. Each file is cached in `assets.lock` like a sized export, so `check` covers it.
+- Existing files in the folder are not deleted, and no adaptive icon XML is written; for adaptive icons, render the foreground and background layers as sized exports with `outFile`.
 
 ## copy-source
 

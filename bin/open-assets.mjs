@@ -203,6 +203,26 @@ program
     process.exit(result.ok ? 0 : 1);
   });
 
+// ── doctor ───────────────────────────────────────────────────────────────────
+
+program
+  .command("doctor")
+  .description("Diagnose Node, Chrome, fonts, assets.json and assets.lock, with a fix for each problem")
+  .argument("[dir]", "Project directory containing assets.json", ".")
+  .option("--config <path>", "Path to config file (env: OPEN_ASSETS_CONFIG)", env("OPEN_ASSETS_CONFIG", "assets.json"))
+  .option("--json", "Output results as JSON")
+  .action(async (dir, opts) => {
+    const { runDoctor, formatDoctor } = await import("../lib/doctor.mjs");
+    const result = await runDoctor(resolve(dir), { config: opts.config, toolVersion: pkg.version });
+    if (opts.json) {
+      console.log(JSON.stringify(result, null, 2));
+    } else {
+      console.log(`\n  open-assets ${pkg.version} doctor\n`);
+      console.log(formatDoctor(result) + "\n");
+    }
+    process.exit(result.ok ? 0 : 1);
+  });
+
 /**
  * assets.lock is meant to be committed: it is what lets every machine and CI
  * skip unchanged renders. Warn once per run when git ignores it.
@@ -352,6 +372,39 @@ program
   .action(async (dir) => {
     const { scaffoldProject } = await import("../lib/init.mjs");
     await scaffoldProject(resolve(dir));
+  });
+
+// ── new ─────────────────────────────────────────────────────────────────────
+
+program
+  .command("new")
+  .description("Scaffold a ready-to-render template (screenshots, icon, og, favicon...) into the project")
+  .argument("[template]", "Template to scaffold; omit to list them")
+  .argument("[dir]", "Project directory", ".")
+  .option("--id <id>", "Collection id to use instead of the template's")
+  .option("--platform <platforms...>", "Platforms for the screenshots and icon presets: ios, android, web")
+  .option("--config <path>", "Path to config file (env: OPEN_ASSETS_CONFIG)", env("OPEN_ASSETS_CONFIG", "assets.json"))
+  .action(async (template, dir, opts) => {
+    const { listNewTemplates, scaffoldTemplate } = await import("../lib/new.mjs");
+    if (!template) {
+      console.log("\n  Templates:\n");
+      for (const t of listNewTemplates()) console.log(`    ${t.name.padEnd(22)} ${t.label}`);
+      console.log("\n  Usage: open-assets new <template> [dir]\n");
+      return;
+    }
+    try {
+      const { collection, created } = scaffoldTemplate(resolve(dir), template, {
+        config: opts.config,
+        id: opts.id,
+        platforms: opts.platform,
+      });
+      for (const f of created) console.log(`  Created ${f}`);
+      console.log(`  Added collection "${collection.id}" to ${opts.config}`);
+      console.log(`\n  Next: open-assets dev   (preview)   or   open-assets render --collection ${collection.id}\n`);
+    } catch (err) {
+      console.error(`Error: ${err.message}`);
+      process.exit(1);
+    }
   });
 
 // ── add ─────────────────────────────────────────────────────────────────────

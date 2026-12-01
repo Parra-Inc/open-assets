@@ -229,4 +229,101 @@ describe("validateConfig", () => {
       cleanup();
     }
   });
+
+  const base = (extra = {}) => ({
+    name: "Test",
+    collections: [{
+      id: "shots",
+      sourceSize: { width: 100, height: 100 },
+      templates: [{ src: "a.html", name: "a" }],
+      export: [{ name: "s", size: { width: 10, height: 10 } }],
+      ...extra,
+    }],
+  });
+
+  test("unknown output type and missing required field are errors", () => {
+    const m = base({ export: [{ type: "andriod", path: "res" }, { type: "android" }] });
+    const { dir, cleanup } = createTmpProject(m, { "a.html": "x" });
+    try {
+      const { checks } = validateConfig(m, dir);
+      const failed = checks.filter((c) => !c.ok).map((c) => c.message).join("\n");
+      expect(failed).toMatch(/unknown output type "andriod"/);
+      expect(failed).toMatch(/android output is missing 'path'/);
+    } finally {
+      cleanup();
+    }
+  });
+
+  test("bad size dimensions are an error", () => {
+    const m = base({ export: [{ name: "bad", size: { width: 0, height: 1.5 }, outFile: "out/x.gif" }] });
+    const { dir, cleanup } = createTmpProject(m, { "a.html": "x" });
+    try {
+      const { checks } = validateConfig(m, dir);
+      const failed = checks.filter((c) => !c.ok).map((c) => c.message).join("\n");
+      expect(failed).toMatch(/positive integer width and height/);
+    } finally {
+      cleanup();
+    }
+  });
+
+  describe("placeholder lint", () => {
+    const l10n = {
+      sourceLanguage: "en",
+      strings: {
+        title: { localizations: { en: { value: "Hi" }, de: { value: "Hallo" } } },
+        sub: { localizations: { de: { value: "Nur Deutsch" } } },
+      },
+    };
+
+    test("fails when a placeholder resolves in no locale", () => {
+      const m = base({ localizations: "l10n.json" });
+      const { dir, cleanup } = createTmpProject(m, {
+        "a.html": "<h1>{{title}}</h1><p>{{missing_key}}</p>",
+        "l10n.json": JSON.stringify(l10n),
+      });
+      try {
+        const { checks, errors } = validateConfig(m, dir);
+        expect(errors).toBeGreaterThan(0);
+        const msg = checks.find((c) => !c.ok).message;
+        expect(msg).toContain("missing_key [de]");
+        expect(msg).toContain("missing_key [en]");
+        expect(msg).not.toContain("title");
+      } finally {
+        cleanup();
+      }
+    });
+
+    test("fails for a locale where a key has no value and no source fallback", () => {
+      const m = base({ localizations: "l10n.json" });
+      const { dir, cleanup } = createTmpProject(m, {
+        "a.html": "<p>{{sub}}</p>",
+        "l10n.json": JSON.stringify(l10n),
+      });
+      try {
+        const { checks } = validateConfig(m, dir);
+        const msg = checks.find((c) => !c.ok).message;
+        expect(msg).toContain("sub [en]");
+        expect(msg).not.toContain("sub [de]");
+      } finally {
+        cleanup();
+      }
+    });
+
+    test("passes when every placeholder resolves, via fallback included", () => {
+      const m = base({ localizations: "l10n.json" });
+      const fr = structuredClone(l10n);
+      fr.strings.title.localizations.fr = { value: "Salut" };
+      const { dir, cleanup } = createTmpProject(m, {
+        "a.html": "<h1>{{title}}</h1>",
+        "l10n.json": JSON.stringify(fr),
+      });
+      try {
+        const { errors, checks } = validateConfig(m, dir);
+        expect(errors).toBe(0);
+        expect(checks.some((c) => c.message.includes("1 placeholder(s) resolve in every locale"))).toBe(true);
+      } finally {
+        cleanup();
+      }
+    });
+  });
 });

@@ -493,3 +493,70 @@ describe("renderAssets", () => {
     expect(logs.some((l) => l.includes("Warning"))).toBe(true);
   });
 });
+
+describe("android output", () => {
+  const manifest = {
+    name: "Android",
+    collections: [
+      {
+        id: "icon",
+        label: "Icon",
+        sourceSize: { width: 1024, height: 1024 },
+        templates: [{ src: "src/icon.html", name: "icon" }],
+        export: [{ type: "android", path: "app/src/main/res", round: true, playStore: true }],
+      },
+    ],
+  };
+
+  test("writes every mipmap density, round variants and the Play icon", async () => {
+    const { dir, cleanup } = createTmpProject(manifest, { "src/icon.html": templateHtml });
+    try {
+      const deps = createMockDeps();
+      const res = await renderAssets(dir, manifest, { output: join(dir, "exports") }, deps);
+      expect(res.error).toBeUndefined();
+      const sizes = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
+      const variants = deps.renderVariants.mock.calls.flatMap((c) => c[4]);
+      for (const [d, px] of Object.entries(sizes)) {
+        for (const f of ["ic_launcher.png", "ic_launcher_round.png"]) {
+          expect(existsSync(join(dir, "app/src/main/res", `mipmap-${d}`, f))).toBe(true);
+        }
+        expect(variants).toContainEqual(expect.objectContaining({ width: px, height: px }));
+      }
+      expect(existsSync(join(dir, "app/src/main/res/ic_launcher-playstore.png"))).toBe(true);
+      expect(variants).toContainEqual(expect.objectContaining({ width: 512, height: 512 }));
+    } finally {
+      cleanup();
+    }
+  });
+
+  test("is cached in assets.lock: an unchanged rerun renders nothing", async () => {
+    const { dir, cleanup } = createTmpProject(manifest, { "src/icon.html": templateHtml });
+    try {
+      const deps = createMockDeps();
+      await renderAssets(dir, manifest, { output: join(dir, "exports") }, deps);
+      const lock = deps.store.lock;
+      expect(Object.keys(lock.outputs)).toContain("app/src/main/res/mipmap-xxxhdpi/ic_launcher.png");
+      const deps2 = createMockDeps(memoryLock(lock));
+      const res = await renderAssets(dir, manifest, { output: join(dir, "exports") }, deps2);
+      expect(deps2.renderVariants).not.toHaveBeenCalled();
+      expect(res.skipped).toBe(11);
+    } finally {
+      cleanup();
+    }
+  });
+
+  test("custom name and no extras writes only the five densities", async () => {
+    const m = structuredClone(manifest);
+    m.collections[0].export = [{ type: "android", path: "res", name: "ic_app" }];
+    const { dir, cleanup } = createTmpProject(m, { "src/icon.html": templateHtml });
+    try {
+      const deps = createMockDeps();
+      await renderAssets(dir, m, { output: join(dir, "exports") }, deps);
+      expect(Object.keys(deps.store.lock.outputs).sort()).toEqual(
+        ["hdpi", "mdpi", "xhdpi", "xxhdpi", "xxxhdpi"].map((d) => `res/mipmap-${d}/ic_app.png`)
+      );
+    } finally {
+      cleanup();
+    }
+  });
+});
