@@ -9,6 +9,9 @@
   "files": [
     "bin/",
     "lib/",
+    "schema/",
+    "templates/assets/",
+    "templates/assets.json",
     "public/viewer.html",
     "public/img/icon/",
     "skills/",
@@ -54,6 +57,7 @@
     "puppeteer": "^24.37.5"
   },
   "devDependencies": {
+    "ajv": "^8.20.0",
     "jest": "^30.3.0"
   }
 }
