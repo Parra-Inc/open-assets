@@ -5,6 +5,7 @@ import {
   CLOUDFLARE_ISSUING_CAS,
   ManagedZone,
   ProjectEmail,
+  SearchForAgents,
   ZoneBaseline,
   caaRecords,
   nextApiRoutePrefixes,
@@ -125,3 +126,9 @@ new cloudflare.Record(
 );
 
 export const zoneIdOut = zoneId;
+
+// Cloudflare Search for Agents: AI Search crawls the public site and serves it
+// at https://open-assets.dev/.well-known/search, advertised to agents through
+// agent:* meta tags. API/admin/auth paths are excluded by default.
+const searchForAgents = new SearchForAgents({ accountId, zoneId, domain });
+export const searchForAgentsEndpoint = searchForAgents.endpoint;
