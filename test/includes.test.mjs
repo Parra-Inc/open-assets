@@ -1,4 +1,4 @@
-import { join } from "path";
+import { join, relative, sep } from "path";
 import { expandIncludes, includeFragments, hasIncludes } from "../lib/includes.mjs";
 import { collectDeps, extractKeys } from "../lib/cache.mjs";
 import { createTmpProject } from "./helpers/tmp-project.mjs";
@@ -47,7 +47,7 @@ describe("oa-include", () => {
     try {
       const abs = join(dir, "screens/a.html");
       const { deps, missing } = collectDeps(abs);
-      const rel = deps.map((d) => d.slice(dir.length + 1)).sort();
+      const rel = deps.map((d) => relative(dir, d).split(sep).join("/")).sort();
       expect(rel).toEqual(expect.arrayContaining(["components/badge.html", "components/frame.html", "components/nested/notch.html", "components/img/notch.svg"]));
       expect(missing).toEqual([]);
       const keys = extractKeys([abs, ...deps].filter((f) => f.endsWith(".html")).map((f) => readFileSync(f, "utf-8")));
