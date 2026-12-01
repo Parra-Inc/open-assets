@@ -10,7 +10,16 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    # Git Bash on Windows, so every step runs under the same shell.
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -19,7 +28,8 @@ jobs:
           package-manager-cache: false
       # Ubuntu 23.10+ blocks the unprivileged user namespaces Chromium's
       # sandbox needs, so Chrome aborts (signal 6) without this.
-      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: node scripts/docs-sync.mjs --check

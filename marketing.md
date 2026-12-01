@@ -407,14 +407,13 @@ Topic ideas:
 
 ### I. The GitHub README badges
 
-Add at the top of the README:
+Status: the README ships the npm, license and Claude Code skill badges below (keep this block in sync with README.md lines 7 to 9). The GitHub stars badge is not added yet. There is no Discord server, so there is no Discord badge.
 
 ```markdown
-[![npm version](https://img.shields.io/npm/v/@open-assets/open-assets)](https://npmjs.com/package/@open-assets/open-assets)
+[![npm version](https://img.shields.io/npm/v/@open-assets/open-assets)](https://www.npmjs.com/package/@open-assets/open-assets)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-skill%20included-d97757)](#2-design-with-claude-code)
 [![GitHub stars](https://img.shields.io/github/stars/Parra-Inc/open-assets?style=social)](https://github.com/Parra-Inc/open-assets)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Claude Skill](https://img.shields.io/badge/Claude%20Code-Skill-orange)](https://claude.ai)
-[![Discord](https://img.shields.io/discord/...)](https://discord.gg/...)
 ```
 
 Star counts and Claude Skill badges drive trust at first-glance.

@@ -1,0 +1,43 @@
+name: Template submission
+description: Suggest a template for the Open Assets gallery from a public repo.
+title: "[Template] "
+labels: ["template"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Prefer a pull request that adds `examples/<slug>/` (see CONTRIBUTING.md). Use this form if you want a maintainer to bring the template in for you.
+  - type: input
+    id: repo
+    attributes:
+      label: Public repo or folder
+      description: Link to an Open Assets project (assets.json plus its templates).
+      placeholder: https://github.com/you/your-app/tree/main/assets
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: What it makes
+      placeholder: App Store screenshots, Play feature graphic, OG image, app icon...
+    validations:
+      required: true
+  - type: input
+    id: sizes
+    attributes:
+      label: Export sizes
+      description: Size names from the README size table, or custom sizes.
+  - type: textarea
+    id: preview
+    attributes:
+      label: Preview
+      description: Drag in one or more rendered images.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I own, or have the rights to publish, every image, logo and string in the template.
+          required: true
