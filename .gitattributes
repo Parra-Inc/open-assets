@@ -1,0 +1,6 @@
+# LF everywhere: golden fixtures compare bytes, and assets.lock hashes
+# template/input files, so a CRLF checkout on Windows would change both.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary

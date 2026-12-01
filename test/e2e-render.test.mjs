@@ -195,7 +195,7 @@ run("incremental render on disk (real CLI + Chromium)", () => {
       const changed = [];
       for (const [f, [bytes, mtime]] of before) {
         const now = readFileSync(f);
-        if (!now.equals(bytes) || statSync(f).mtimeMs !== mtime) changed.push(relative(dir, f));
+        if (!now.equals(bytes) || statSync(f).mtimeMs !== mtime) changed.push(relative(dir, f).replace(/\\/g, "/"));
       }
       expect(changed.sort()).toEqual(["exports/s/de/x1/a.png", "exports/s/de/x2/a.png"]);
 

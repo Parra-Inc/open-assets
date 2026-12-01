@@ -37,7 +37,7 @@ describe("collectDeps", () => {
     });
     try {
       const { deps } = collectDeps(join(dir, "t.html"));
-      expect(deps.map((d) => d.slice(dir.length + 1))).toEqual(
+      expect(deps.map((d) => d.slice(dir.length + 1).replace(/\\/g, "/"))).toEqual(
         ["a.css", "b.css", "bg.png", "fonts/f.woff2", "img/x.png"].sort()
       );
     } finally {
@@ -68,7 +68,7 @@ describe("collectDeps", () => {
     });
     try {
       const { deps, missing } = collectDeps(join(dir, "t.html"));
-      expect(deps.map((d) => d.slice(dir.length + 1))).toEqual(["ok.png"]);
+      expect(deps.map((d) => d.slice(dir.length + 1).replace(/\\/g, "/"))).toEqual(["ok.png"]);
       expect(missing.map((d) => d.slice(dir.length + 1))).toEqual(["gone.png"]);
     } finally {
       cleanup();

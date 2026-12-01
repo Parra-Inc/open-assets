@@ -97,7 +97,7 @@ describe("startServer", () => {
 
   async function startTestServer(rendererOverrides = {}) {
     const renderer = { ...createMockRenderer(), ...rendererOverrides };
-    const port = 30000 + Math.floor(Math.random() * 20000);
+    const port = 0; // OS-assigned: random high ports can fall in Windows reserved ranges
     // startServer resolves once the server is listening
     ({ server } = await startServer(tmpDir, { port, host: "127.0.0.1", quiet: true }, renderer));
     return { server, renderer };

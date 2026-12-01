@@ -3,6 +3,7 @@ import { Command } from "commander";
 import { resolve, join } from "path";
 import { readFileSync } from "fs";
 import { execFileSync } from "child_process";
+import { fileURLToPath } from "url";
 
 /**
  * Resolve an option value with env var fallback.
@@ -452,7 +453,7 @@ program
   .action(async (dir) => {
     const { cpSync, mkdirSync } = await import("fs");
     const targetDir = resolve(dir);
-    const skillsSrc = new URL("../skills", import.meta.url).pathname;
+    const skillsSrc = fileURLToPath(new URL("../skills", import.meta.url));
     const skillsDest = join(targetDir, ".claude", "skills");
 
     mkdirSync(skillsDest, { recursive: true });
