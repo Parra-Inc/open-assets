@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { join } from "path";
-import { existsSync, readFileSync, mkdirSync, writeFileSync, utimesSync, statSync } from "fs";
+import { existsSync, readFileSync, readdirSync, mkdirSync, writeFileSync, utimesSync, statSync } from "fs";
 import { createTmpProject } from "./helpers/tmp-project.mjs";
 import { templateHtml } from "./helpers/fixtures.mjs";
 
@@ -342,6 +342,66 @@ describe("runXcodeOutput", () => {
       expect(existsSync(join(outputDir, "AppIcon.png"))).toBe(true);
       expect(existsSync(join(outputDir, "AppIcon-1024.png"))).toBe(false);
       expect(existsSync(join(outputDir, "OldIcon.png"))).toBe(false);
+    } finally {
+      cleanup();
+    }
+  });
+
+  // Golden snapshot: Xcode reads these bytes, so key order, indentation and
+  // the trailing newline are part of the contract. Any change here is a diff
+  // in every user's asset catalog.
+  test.each([
+    [1024, 1024],
+    [2048, 2048],
+  ])("Contents.json matches the golden bytes at %ix%i", async (w, h) => {
+    const { dir, cleanup } = createTmpProject(null, { "src/icon.html": templateHtml });
+    try {
+      const collection = {
+        id: "icon",
+        sourceSize: { width: w, height: h },
+        templates: [{ src: "src/icon.html", name: "icon" }],
+      };
+      await runXcodeOutput(dir, collection, { type: "xcode", path: "App/AppIcon.appiconset" });
+      const raw = readFileSync(join(dir, "App/AppIcon.appiconset", "Contents.json"), "utf-8");
+      expect(raw).toBe(
+        [
+          "{",
+          '  "images": [',
+          "    {",
+          '      "filename": "AppIcon.png",',
+          '      "idiom": "universal",',
+          '      "platform": "ios",',
+          `      "size": "${w}x${h}"`,
+          "    }",
+          "  ],",
+          '  "info": {',
+          '    "author": "xcode",',
+          '    "version": 1',
+          "  }",
+          "}",
+          "",
+        ].join("\n")
+      );
+    } finally {
+      cleanup();
+    }
+  });
+
+  test("rerun produces identical Contents.json and only AppIcon.png", async () => {
+    const { dir, cleanup } = createTmpProject(null, { "src/icon.html": templateHtml });
+    try {
+      const collection = {
+        id: "icon",
+        sourceSize: { width: 1024, height: 1024 },
+        templates: [{ src: "src/icon.html", name: "icon" }],
+      };
+      const cfg = { type: "xcode", path: "App/AppIcon.appiconset" };
+      const out = join(dir, cfg.path);
+      await runXcodeOutput(dir, collection, cfg);
+      const first = readFileSync(join(out, "Contents.json"), "utf-8");
+      await runXcodeOutput(dir, collection, cfg);
+      expect(readFileSync(join(out, "Contents.json"), "utf-8")).toBe(first);
+      expect(readdirSync(out).sort()).toEqual(["AppIcon.png", "Contents.json"]);
     } finally {
       cleanup();
     }
