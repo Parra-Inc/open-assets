@@ -52,12 +52,12 @@
   },
   "homepage": "https://open-assets.dev",
   "dependencies": {
-    "commander": "^13.0.0",
-    "open": "^10.0.0",
-    "puppeteer": "^24.37.5"
+    "commander": "^15.1.0",
+    "open": "^11.0.4",
+    "puppeteer": "^25.19.0"
   },
   "devDependencies": {
     "ajv": "^8.20.0",
-    "jest": "^30.3.0"
+    "jest": "^30.5.2"
   }
 }

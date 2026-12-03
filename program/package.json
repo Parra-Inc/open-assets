@@ -5,10 +5,10 @@
   "dependencies": {
     "@parra/cloudflare-pulumi": "github:Parra-Inc/cloudflare-infra#v2.2.1",
     "@pulumi/cloudflare": "^6.24.0",
-    "@pulumi/pulumi": "^3.140.0"
+    "@pulumi/pulumi": "^3.279.0"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
-    "typescript": "^5.7.0"
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
   }
 }
