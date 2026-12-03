@@ -3,5 +3,7 @@ allowBuilds:
   workerd: true
   sharp: true
 minimumReleaseAgeExclude:
-  - '@fumadocs/base-ui@16.17.9'
-  - fumadocs-core@16.17.9
+  - '@fumadocs/base-ui@16.17.9 || 16.19.9'
+  - fumadocs-core@16.17.9 || 16.19.9
+  - fumadocs-mdx@15.6.5
+  - lucide-react@1.86.0
