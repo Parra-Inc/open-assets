@@ -101,7 +101,21 @@ caaRecords({ zoneId, domain, issuers: [...CLOUDFLARE_ISSUING_CAS] });
 // admin@ and mick@ forwarded with Email Routing. sending: false because
 // neither site sends mail. DMARC is the library default, p=reject: nothing
 // legitimate sends as open-assets.dev, so all spoofed mail is rejected.
-new ProjectEmail(domain, { zoneId, domain, sending: false });
+const projectEmail = new ProjectEmail(domain, { zoneId, domain, sending: false });
+
+// Cloudflare rules deliver to one address, so the ads-inbox Worker
+// (cloudflare-infra/apps/ads-inbox) forwards this one to both Ian and Mick.
+new cloudflare.EmailRoutingRule(
+  `${domain}-ads`,
+  {
+    zoneId,
+    name: `ads@${domain} → ads-inbox`,
+    enabled: true,
+    matchers: [{ type: "literal", field: "to", value: `ads@${domain}` }],
+    actions: [{ type: "worker", values: ["ads-inbox-production"] }],
+  },
+  { dependsOn: [projectEmail] },
+);
 
 // Search Console ownership TXT, added by hand in the dashboard on 2026-10-28
 // and adopted here so code owns it. Values match the live record exactly
