@@ -194,6 +194,12 @@ Add `"$schema": "https://unpkg.com/@open-assets/open-assets/schema/assets.schema
 | `open-assets add template [dir]` | Add a new template to an existing collection |
 | `open-assets add size [dir]` | Add an export size to a collection |
 | `open-assets skills [dir]` | Install Claude Code skills into a project |
+| `open-assets install [dir]` | Fetch imports from other repos into `imports/` (run automatically by `render` and `dev`) |
+| `open-assets imports <git>` | List what a repo publishes for import |
+| `open-assets add-dep <name> <git>` | Add a dependency (`--import`, `--ref`, `--path`) |
+| `open-assets outdated [deps...]` | Show imports that changed upstream |
+| `open-assets upgrade [deps...]` | Move imports to new commits; holds size/format changes (`--accept`, `--accept-all`, `--dry-run`) |
+| `open-assets review [dir]` | Before/after page for held imports |
 
 ### render command flags
 
@@ -372,6 +378,43 @@ Alternatively, add a new object to the `collections` array in `assets.json` manu
 - `.open-assets/` is a local stat cache: gitignore it.
 - Re-renders with identical pixels keep the existing PNG, so committed images only change when the picture does.
 - To adopt the lock in a project whose images come from gitignored captures, run `open-assets render --accept-existing` (records current files, renders nothing). Never re-render such a project just to migrate: it would swap in whatever captures are on the machine.
+
+## Importing Assets from Other Repos (registry)
+
+A repo can import the rendered exports of other repos, pinned by commit, like packages. Use it when one repo composes assets made elsewhere (an ads repo built from every app's icon and screenshots, a website using an app's screenshots). Templates never copy images in by hand.
+
+```json
+"dependencies": {
+  "tax-days": {
+    "git": "github:Parra-Inc/tax-days",
+    "ref": "main",
+    "path": "assets",
+    "imports": ["exports/screenshots/*/iphone-6.9/01-hero.png", "../apps/ios/TaxDays/Assets.xcassets/AppIcon.appiconset/AppIcon.png"]
+  }
+}
+```
+
+- `git`: URL or `github:Org/repo`. `ref`: branch, tag or sha (default branch if omitted). `path`: folder of the publisher's `assets.json` in its repo. `imports`: globs over output paths in the publisher's `assets.lock`.
+- Discover what a repo publishes: `open-assets imports github:Org/repo --path assets`. Add one: `open-assets add-dep <name> <git> --path assets --import '<glob>'`.
+- `install` (run automatically by `render` and `dev`) restores files into gitignored `imports/<dep>/`, dropping a leading `exports/`. An output outside the publisher folder (`../apps/ios/...`) lands under `imports/<dep>/_up/apps/ios/...`. Templates reference them by relative path: `<img src="../imports/tax-days/screenshots/en/iphone-6.9/01-hero.png">`.
+- Use `en/` paths in templates: imports follow the locale swap like any per-locale file, so each locale's ad gets that locale's screenshot, and only that locale re-renders when it changes.
+- Files are cached by sha256 in `~/.cache/open-assets` (shared by every repo), so installs with a warm cache use no network. Committed exports are fetched as single files; Git LFS exports through `git lfs` (needs `brew install git-lfs`); gitignored exports are rendered once from the publisher's source and accepted only if their render key matches the publisher's lock. Exports built from gitignored UI-test captures cannot be rebuilt: the publisher must commit them.
+- `assets.lock` (v3 when there are dependencies) records each import's commit, sha256, size, format and transparency. Commit it.
+
+### Upgrading
+
+```bash
+open-assets outdated              # what changed upstream, per import
+open-assets upgrade               # pixel-only changes apply; holds the rest
+open-assets review                # before/after page for held imports and every output that uses them
+open-assets upgrade --accept 'tax-days:exports/screenshots/**'   # accept after looking
+open-assets upgrade --accept-all  # accept everything held
+```
+
+- Changes to size, format or transparency, a file-size change over 50%, and removed exports or locales are held on the old commit until accepted. Tune with root `"review": {"dimensions": true, "format": true, "alpha": true, "bytesChange": 0.5}`.
+- `upgrade --dry-run` shows the plan; `upgrade <dep>` limits it to one dependency.
+- `check` also fails when `assets.json` and the lock disagree, an import file was edited, or outputs were rendered from an older import.
+- Never edit files in `imports/`: they are restored from the lock. Never commit `imports/`.
 
 ## Localization (i18n)
 
