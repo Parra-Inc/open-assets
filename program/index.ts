@@ -4,6 +4,7 @@ import * as pulumi from "@pulumi/pulumi";
 import {
   CLOUDFLARE_ISSUING_CAS,
   ManagedZone,
+  DEFAULT_FORWARDS,
   ProjectEmail,
   SearchForAgents,
   ZoneBaseline,
@@ -101,7 +102,12 @@ caaRecords({ zoneId, domain, issuers: [...CLOUDFLARE_ISSUING_CAS] });
 // admin@ and mick@ forwarded with Email Routing. sending: false because
 // neither site sends mail. DMARC is the library default, p=reject: nothing
 // legitimate sends as open-assets.dev, so all spoofed mail is rejected.
-new ProjectEmail(domain, { zoneId, domain, sending: false });
+new ProjectEmail(domain, {
+  zoneId,
+  domain,
+  sending: false,
+  forwards: [...DEFAULT_FORWARDS, "ads"],
+});
 
 // Search Console ownership TXT, added by hand in the dashboard on 2026-10-28
 // and adopted here so code owns it. Values match the live record exactly
