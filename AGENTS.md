@@ -37,6 +37,7 @@ Fumadocs) goes deeper. Both must agree.
 | CLI Commands | `reference/cli/*.mdx` |
 | Manifest Format, Output Types | `reference/manifest.mdx`, `reference/outputs.mdx` |
 | Incremental Builds with assets.lock | `concepts/lockfile.mdx` |
+| Importing Assets from Other Repos | `concepts/dependencies.mdx`, `reference/cli/{install,add-dep,imports,outdated,upgrade,review}.mdx` |
 | CI/CD with GitHub Actions | `ci/github-actions.mdx` |
 | Common Export Sizes | `reference/sizes.mdx` (generated table) |
 | File Structure Convention | `structure.mdx` |

@@ -1,0 +1,17 @@
+---
+title: open-assets add-dep
+description: "Add another git repo as an asset dependency with import globs, write it to assets.json and install it. Without imports it lists what the repo publishes."
+---
+
+<CliUsage command="add-dep" />
+
+```bash
+open-assets add-dep tax-days github:Parra-Inc/tax-days --path marketing \
+  --import exports/icon/1024.png 'exports/screenshots/*/iphone-6.9/*.png'
+```
+
+Without `--import`, it fails and lists the output paths the repo publishes, so you can pick globs. See [Importing from other repos](/concepts/dependencies).
+
+## Options
+
+<CliOptions command="add-dep" />

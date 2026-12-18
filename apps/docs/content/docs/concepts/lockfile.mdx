@@ -138,14 +138,14 @@ Three numbers, because they change for different reasons:
 
 | Field | Changes when | On mismatch |
 | --- | --- | --- |
-| `lockfileVersion` | The file's layout changes | Older: upgraded on the next `render` (commit it). Newer: refused. |
+| `lockfileVersion` | The file's layout changes (`2`, or `3` when the project has [dependencies](/concepts/dependencies)) | Older: upgraded on the next `render` (commit it). Newer: refused. |
 | `renderer` | A release changes rendered pixels | Every key changes, everything re-renders once |
 | `tool` | Every release | Nothing. A patch upgrade re-renders nothing. |
 
 A lock written by a newer Open Assets stops the run without touching the file:
 
 ```text
-Error: assets.lock was written by open-assets 0.8.0 (lockfile v3). This is open-assets 0.6.0, which reads up to v2. Run npx @open-assets/open-assets@latest.
+Error: assets.lock was written by open-assets 0.8.0 (lockfile v4). This is open-assets 0.7.0, which reads up to v3. Run npx @open-assets/open-assets@latest.
 ```
 
 Upgrading from a v1 lock (Open Assets 0.5 and earlier) adopts outputs whose v1 checksums still match and renders the rest (see above). `render` prints `Upgraded assets.lock v1 → v2, commit it.`

@@ -1,0 +1,18 @@
+---
+title: open-assets outdated
+description: "Show which asset dependencies have new commits upstream and how many of their imports changed or need review, without changing assets.lock or imports."
+---
+
+<CliUsage command="outdated" />
+
+```text
+  dep         locked   latest   changed imports
+  tax-days    a1b2c3d  f9e8d7c  3 (1 needs review)
+  hostbird    77aa01b  77aa01b  up to date
+```
+
+It fetches only exports whose hash changed, to measure them, and caches them for `upgrade`.
+
+## Options
+
+<CliOptions command="outdated" />

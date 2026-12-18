@@ -38,6 +38,12 @@ export const COMMANDS = [
   ["add", "template"],
   ["add", "size"],
   ["skills"],
+  ["install"],
+  ["add-dep"],
+  ["imports"],
+  ["outdated"],
+  ["upgrade"],
+  ["review"],
 ];
 
 /** Settings read from the environment with no matching flag. */

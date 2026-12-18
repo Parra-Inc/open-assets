@@ -1,0 +1,19 @@
+---
+title: open-assets install
+description: "Restore imports from other repos into the imports folder, from assets.lock and a shared cache by hash, making no network calls when everything is cached."
+---
+
+<CliUsage command="install" />
+
+`install` makes every import in `dependencies` available under the imports folder and records it in `assets.lock`. `render` and `dev` run it first, so you rarely call it yourself. See [Importing from other repos](/concepts/dependencies).
+
+```bash
+open-assets install
+open-assets install --json
+```
+
+A ref changed in `assets.json`, a new import glob or a file missing from the cache resolves just that. Existing imports stay on their locked commit; only `upgrade` moves them.
+
+## Options
+
+<CliOptions command="install" />

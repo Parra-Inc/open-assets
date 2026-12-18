@@ -34,6 +34,7 @@ Every command takes an optional positional `[dir]`. It defaults to `.`, the curr
 - The config file is looked up inside it: `dir/assets.json`, or `dir/<--config value>`.
 - Template `src` paths, `localizations`, `publicDir`, `outFile` and `xcode` paths in the config resolve against the project root.
 - `init` and `skills` treat `dir` as the folder to write into.
+- `add-dep`, `imports`, `outdated` and `upgrade` take dependency names as positional arguments, so they pick the project with `-C, --dir <dir>` instead.
 
 ```bash
 open-assets validate ./marketing

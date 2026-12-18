@@ -563,6 +563,115 @@ Prefer a global, per-user install? Use the Claude Code plugin marketplace instea
 /plugin install open-assets@open-assets
 ```
 
+### `open-assets install [dir]`
+
+Restore every import listed in `dependencies` into the imports directory. When `assets.lock` already covers the config and every file is in the shared cache, it makes no network calls. `render` and `dev` run it for you.
+
+```bash
+open-assets install
+```
+
+Options:
+
+<!-- docs-sync:cli:install -->
+| Flag | Env Var | Default | Description |
+|------|---------|---------|-------------|
+| `--config <path>` | `OPEN_ASSETS_CONFIG` | `assets.json` | Path to config file |
+| `--json` | - | - | Output results as JSON |
+| `-q, --quiet` | - | - | Suppress progress logs |
+<!-- /docs-sync -->
+
+### `open-assets add-dep <name> <git>`
+
+Add another repo as a dependency and install it. Without `--import`, it lists what the repo publishes.
+
+```bash
+open-assets add-dep tax-days github:Parra-Inc/tax-days --path marketing \
+  --import exports/icon/1024.png 'exports/screenshots/*/iphone-6.9/01-hero.png'
+```
+
+Options:
+
+<!-- docs-sync:cli:add-dep -->
+| Flag | Env Var | Default | Description |
+|------|---------|---------|-------------|
+| `--import <globs...>` | - | - | Publisher output paths to import, as globs (e.g. exports/icon/1024.png 'exports/screenshots/**') |
+| `--ref <ref>` | - | `main` | Branch, tag or commit to follow |
+| `--path <dir>` | - | - | Folder of the publisher's assets.json inside its repo |
+| `-C, --dir <dir>` | - | `.` | Project directory containing assets.json |
+| `--force` | - | - | Replace an existing dependency with the same name |
+| `--config <path>` | `OPEN_ASSETS_CONFIG` | `assets.json` | Path to config file |
+<!-- /docs-sync -->
+
+### `open-assets imports <git>`
+
+List the output paths a repo publishes at the tip of its ref, to write `imports` globs. Takes a dependency name from `assets.json` or a git URL.
+
+Options:
+
+<!-- docs-sync:cli:imports -->
+| Flag | Env Var | Default | Description |
+|------|---------|---------|-------------|
+| `--ref <ref>` | - | `main` | Branch, tag or commit |
+| `--path <dir>` | - | - | Folder of the publisher's assets.json inside its repo |
+| `-C, --dir <dir>` | - | `.` | Project directory containing assets.json |
+| `--config <path>` | `OPEN_ASSETS_CONFIG` | `assets.json` | Path to config file |
+<!-- /docs-sync -->
+
+### `open-assets outdated [deps...]`
+
+Show which dependencies have new commits and how many imports changed or need review. Changes nothing.
+
+Options:
+
+<!-- docs-sync:cli:outdated -->
+| Flag | Env Var | Default | Description |
+|------|---------|---------|-------------|
+| `-C, --dir <dir>` | - | `.` | Project directory containing assets.json |
+| `--config <path>` | `OPEN_ASSETS_CONFIG` | `assets.json` | Path to config file |
+| `--json` | - | - | Output results as JSON |
+<!-- /docs-sync -->
+
+### `open-assets upgrade [deps...]`
+
+Move dependencies to the latest commit of their ref. Imports whose pixels changed but whose shape did not are applied. Imports whose size, format or transparency changed, or that were removed upstream, stay on their current commit until accepted.
+
+```bash
+open-assets upgrade                       # every dependency
+open-assets upgrade --dry-run             # show what would change
+open-assets upgrade --accept tax-days:screenshots/**   # accept held imports, offline
+open-assets upgrade --accept-all
+```
+
+Options:
+
+<!-- docs-sync:cli:upgrade -->
+| Flag | Env Var | Default | Description |
+|------|---------|---------|-------------|
+| `--all` | - | - | Upgrade every dependency (the default when none are named) |
+| `--accept <imports...>` | - | - | Accept held imports, as dep:path (globs allowed, dep alone accepts all of it) |
+| `--accept-all` | - | - | Accept every held import |
+| `--dry-run` | - | - | Show what would change without writing anything |
+| `-C, --dir <dir>` | - | `.` | Project directory containing assets.json |
+| `--config <path>` | `OPEN_ASSETS_CONFIG` | `assets.json` | Path to config file |
+| `--json` | - | - | Output results as JSON |
+<!-- /docs-sync -->
+
+### `open-assets review [dir]`
+
+Write and open a page showing each held import before and after, the reasons it was held, and every output that uses it, rendered with the current and proposed import and the share of pixels that changed.
+
+Options:
+
+<!-- docs-sync:cli:review -->
+| Flag | Env Var | Default | Description |
+|------|---------|---------|-------------|
+| `--no-render` | - | - | Skip rendering affected outputs before and after |
+| `--no-open` | - | - | Write the page without opening it |
+| `-o, --output <dir>` | `OPEN_ASSETS_OUTPUT` | `./exports` | Output directory used by render |
+| `--config <path>` | `OPEN_ASSETS_CONFIG` | `assets.json` | Path to config file |
+<!-- /docs-sync -->
+
 ### `open-assets init [dir]`
 
 Scaffold a new project with a `assets.json`, sample HTML templates, and a `public/` directory.
@@ -604,6 +713,9 @@ Your project needs a `assets.json` at its root. This file defines the collection
 | `tags` | array | no | Tag definitions (`{ id, label }`) for grouping collections |
 | `collections` | array | yes | Asset collection definitions |
 | `defaultLocalization` | string | no | Locale the dev server previews first |
+| `dependencies` | object | no | Other repos whose exports this project imports (see [Importing Assets from Other Repos](#importing-assets-from-other-repos)) |
+| `importsDir` | string | no | Gitignored folder imports are restored into (default `imports`) |
+| `review` | object | no | Which upstream changes `upgrade` holds for review: `dimensions`, `format`, `alpha` (booleans, default true) and `bytesChange` (fraction, default `0.5`, `false` to turn off) |
 
 ### Collection Schema (Unified)
 
@@ -812,9 +924,50 @@ Done. 2 asset(s) rendered, 718 skipped (unchanged) in 1.5s.
 
 **Adopting the lock in an existing project**: upgrading from a v1 lock keeps every output whose v1 checksums still match, without rendering. If your images come from inputs that are not in the repo (UI-test captures, say) and must not change, run `open-assets render --accept-existing` once: it records the files on disk as current, renders nothing and changes only `assets.lock`. Preview either with `--dry-run`.
 
-**Versioned**: the lock records `lockfileVersion`, `renderer` and the `tool` version that wrote it. An older lock is upgraded on the next `render` (commit the result). A lock written by a newer Open Assets is refused with a message to upgrade, and never overwritten.
+**Versioned**: the lock records `lockfileVersion` (`2`, or `3` when it has `dependencies`), `renderer` and the `tool` version that wrote it. An older lock is upgraded on the next `render` (commit the result). A lock written by a newer Open Assets is refused with a message to upgrade, and never overwritten.
 
 **Commit it**. The lock is deterministic (sorted, no timestamps), so its diff shows exactly what changed. `.open-assets/` holds a local file-stat cache and should be gitignored (`init` does this).
+
+## Importing Assets from Other Repos
+
+One repo can build from the exports of others. An ads repo, say, imports each app's icon and screenshots and lays them out into ads. Any repo that runs `open-assets render` can be imported from; it needs no changes.
+
+```json
+{
+  "name": "Ads",
+  "dependencies": {
+    "tax-days": {
+      "git": "github:Parra-Inc/tax-days",
+      "ref": "main",
+      "path": "marketing",
+      "imports": ["exports/icon/1024.png", "exports/screenshots/*/iphone-6.9/*.png"]
+    }
+  },
+  "collections": [ ... ]
+}
+```
+
+- `git` is any git URL, or `github:Org/repo`. Private repos use your own git credentials.
+- `ref` is a branch, tag or commit (default `main`). `assets.lock` pins the exact commit, so builds are reproducible and nothing moves until you upgrade.
+- `path` is the folder of the publisher's `assets.json`, when it is not the repo root.
+- `imports` are globs over the output paths in the publisher's `assets.lock`. List them with `open-assets imports <dep>`.
+
+Imports are restored into `imports/<dep>/`, with the leading `exports/` dropped, and `imports/` is added to `.gitignore`. Templates use them like any local file:
+
+```html
+<img src="../imports/tax-days/icon/1024.png">
+<img src="../imports/tax-days/screenshots/en/iphone-6.9/01-hero.png" data-locale-img>
+```
+
+Because they are plain files, the render cache tracks them: when an import changes, only the outputs that use it re-render, and a reference to the `en` screenshot follows the locale being rendered.
+
+**How files are fetched**: `install` reads only the publisher's `assets.lock` at the locked commit (a shallow, blob-less fetch). Each export is stored in a shared cache (`~/.cache/open-assets/objects`, or `OPEN_ASSETS_CACHE_DIR`) under its sha256, so a file that is the same across commits is never fetched twice. On a miss, a committed export is fetched as a single file. A gitignored export is rendered once from the publisher's own source at that commit, and accepted only if its render key matches the publisher's lock. Exports stored in Git LFS are not supported yet.
+
+**What the lock records**: each import's commit, the publisher's render key, its sha256, and its width, height, format, transparency and size. Each import has its own commit, so one held import can stay behind while the rest move on.
+
+**Upgrading**: `open-assets outdated` shows what moved. `open-assets upgrade` applies changes where only the pixels changed and holds anything whose size, format or transparency changed, or that was removed upstream. `open-assets review` opens a page with every held import and the outputs that use it rendered both ways; accept with `open-assets upgrade --accept <dep:path>`. What counts as a shape change is set by `review` in `assets.json`.
+
+**In CI**: `open-assets check` also fails when `assets.json` and the lock disagree, when an import file differs from the lock, or when outputs were rendered from a different version of an import. A scheduled job that runs `open-assets upgrade` and opens a PR keeps everything current.
 
 ## CI/CD with GitHub Actions
 

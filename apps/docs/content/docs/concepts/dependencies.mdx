@@ -1,0 +1,111 @@
+---
+title: Importing from other repos
+description: "Import rendered exports from other git repos by commit: a content-addressed cache, gitignored exports rendered on demand, and upgrades that flag shape changes."
+---
+
+One project can build from the exports of others. The typical case is an ads repo: it imports each app's icon, logo and screenshots, and its templates lay them out into ads. The repos it imports from need no changes; any repo that runs `open-assets render` publishes everything in its `assets.lock`.
+
+## Declare dependencies
+
+```json title="assets.json"
+{
+  "name": "Ads",
+  "dependencies": {
+    "tax-days": {
+      "git": "github:Parra-Inc/tax-days",
+      "ref": "main",
+      "path": "marketing",
+      "imports": ["exports/icon/1024.png", "exports/screenshots/*/iphone-6.9/*.png"]
+    }
+  },
+  "collections": []
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `git` | Any git URL, or `github:Org/repo`. Private repos use your own git credentials. |
+| `ref` | Branch, tag or commit to follow. Default `main`. The lock pins the exact commit. |
+| `path` | Folder of the publisher's `assets.json` inside its repo, when it is not the root. |
+| `imports` | Globs over the output paths in the publisher's `assets.lock`. `**` spans folders, `*` stays in one. |
+
+`open-assets add-dep` writes this for you, and `open-assets imports <git>` lists what a repo publishes.
+
+## Use imports in templates
+
+`install` (which `render` and `dev` run first) restores each import into `imports/<dependency>/`, dropping a leading `exports/`, and adds `imports/` to `.gitignore`. Templates reference them as plain files:
+
+```html
+<img src="../imports/tax-days/icon/1024.png">
+<img src="../imports/tax-days/screenshots/en/iphone-6.9/01-hero.png" data-locale-img>
+```
+
+Because they are local files, everything else works unchanged: the [render cache](/concepts/lockfile) re-renders only the outputs whose imports changed, a reference to the `en` screenshot follows the locale being rendered, and the dev server shows them. Imports are exactly the files the publisher defines; resize and crop them with CSS.
+
+## How files are fetched
+
+The commit says where a file came from; its hash says what it is. `install` works in this order and stops at the first that succeeds:
+
+1. Read the publisher's `assets.lock` at the locked commit. This is a shallow fetch of commits and trees only, a few KB.
+2. Look the export up in the shared object cache by the sha256 the publisher recorded. A hit needs no further network, and a file that is identical across commits is never fetched twice.
+3. If the export is committed, fetch that one file and check its hash.
+4. If the export is gitignored, check out the publisher at that commit and render that one output from its own config. The result is accepted only if its render key matches the publisher's lock, so it is the same picture.
+
+When the lock already covers `assets.json` and every file is cached, `install` makes no network calls at all. The cache lives in `~/.cache/open-assets` (or `$XDG_CACHE_HOME/open-assets`, or `OPEN_ASSETS_CACHE_DIR`). In CI, cache that folder keyed by the hash of `assets.lock`.
+
+Exports stored in Git LFS are not supported yet. Exports whose inputs are not in the publisher's repo (gitignored UI-test captures, for example) cannot be rendered on demand; the publisher has to commit those exports.
+
+## What the lock records
+
+`assets.lock` gains a `dependencies` section (and becomes lockfile v3; projects without dependencies stay on v2):
+
+```json title="assets.lock"
+"dependencies": {
+  "tax-days": {
+    "git": "github:Parra-Inc/tax-days",
+    "ref": "main",
+    "resolved": "f9e8d7c6b5a4...",
+    "imports": {
+      "exports/icon/1024.png": {
+        "commit": "f9e8d7c6b5a4...",
+        "key": "sha256:9785fc...",
+        "sha256": "sha256:25238d...",
+        "width": 1024, "height": 1024, "format": "png", "alpha": false, "bytes": 18342
+      }
+    }
+  }
+}
+```
+
+Each import has its own `commit`, so one import can stay behind while the rest of its repo moves on.
+
+## Upgrading
+
+```bash
+open-assets outdated        # what moved upstream
+open-assets upgrade         # apply it
+open-assets review          # look at anything held
+open-assets upgrade --accept tax-days:screenshots/**
+```
+
+`upgrade` sorts every import into one bucket:
+
+| Bucket | When | What happens |
+| --- | --- | --- |
+| unchanged | Same bytes or same render key | Moves to the new commit, nothing fetched |
+| content | New pixels, same width, height, format and transparency | Applied; outputs that use it re-render on the next `render` |
+| added | A new output matches the globs | Imported |
+| needs review | Width, height, format or transparency changed, or the file size moved past the threshold | Held on its current commit |
+| breaking | The export or one of its locales was removed upstream | Held; accepting drops it |
+
+`review` writes `.open-assets/review/index.html` with each held import before and after, and every output that uses it rendered with both, with the share of pixels that changed. A changed aspect ratio rarely looks wrong in the screenshot; it shows up as a bad crop in the ad. Accepting stamps the import `reviewed` with the date.
+
+Tune what counts as a shape change:
+
+```json title="assets.json"
+"review": { "dimensions": true, "format": true, "alpha": true, "bytesChange": 0.5 }
+```
+
+## In CI
+
+`open-assets check` also fails when `assets.json` and the lock disagree about dependencies, when a restored import differs from the lock, or when outputs were rendered from a different version of an import than the one locked. A weekly scheduled job that runs `open-assets upgrade` and opens a PR keeps every repo current; held imports show up in its output for a human.
