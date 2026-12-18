@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync, mkdirSync
 import { join } from "path";
 import { tmpdir } from "os";
 import { execFileSync } from "child_process";
-import { installDeps, planUpgrade, applyUpgrade, acceptPending, depsOf, matchesAny, objectPath, reviewRulesOf } from "../lib/deps.mjs";
+import { checkDeps, installDeps, planUpgrade, applyUpgrade, acceptPending, depsOf, matchesAny, objectPath, reviewRulesOf } from "../lib/deps.mjs";
 import { emptyLock, saveLock, loadLock } from "../lib/cache.mjs";
 import { runUpgrade, runInstall } from "../lib/deps-cli.mjs";
 import { checkAssets } from "../lib/check.mjs";
@@ -50,6 +50,38 @@ describe("config validation", () => {
 
   test("review rules merge with defaults", () => {
     expect(reviewRulesOf({ review: { alpha: false } })).toEqual({ dimensions: true, format: true, alpha: false, bytesChange: 0.5 });
+  });
+});
+
+describe("import paths", () => {
+  test("outputs outside the publisher folder stay inside the dependency folder", async () => {
+    const { importPath } = await import("../lib/deps.mjs");
+    const m = { importsDir: "imports" };
+    expect(importPath("/p", m, "td", "../apps/ios/AppIcon.appiconset/AppIcon.png")).toBe("/p/imports/td/_up/apps/ios/AppIcon.appiconset/AppIcon.png");
+    expect(importPath("/p", m, "td", "../../../../etc/x.png")).toBe("/p/imports/td/_up/_up/_up/_up/etc/x.png");
+    expect(importPath("/p", m, "td", "/abs/./x.png")).toBe("/p/imports/td/abs/x.png");
+    expect(importPath("/p", m, "td", "exports/icon/1024.png")).toBe("/p/imports/td/icon/1024.png");
+  });
+
+  test("an Xcode icon output recorded as ../ is imported from the repo and restored safely", async () => {
+    const pub = createPublisher({ sub: "assets" });
+    pub.write("apps/ios/AppIcon.png", RED);
+    pub.publish({ "exports/icon.png": BLUE });
+    const lock = JSON.parse(pub.read("assets/assets.lock").toString());
+    lock.outputs["../apps/ios/AppIcon.png"] = { collection: "c", template: "t", key: sha(Buffer.from("k")), png: sha(RED) };
+    pub.write("assets/assets.lock", JSON.stringify(lock));
+    pub.commitAll("xcode output");
+    const c = project(pub, ["../apps/ios/*.png"], { path: "assets" });
+    try {
+      const l = emptyLock("t");
+      await installDeps(c.dir, c.manifest, l);
+      expect(readFileSync(join(c.dir, "imports/pub/_up/apps/ios/AppIcon.png")).equals(RED)).toBe(true);
+      expect(existsSync(join(c.dir, "apps"))).toBe(false);
+      expect(checkDeps(c.dir, c.manifest, l)).toEqual([]);
+    } finally {
+      c.cleanup();
+      pub.cleanup();
+    }
   });
 });
 
@@ -234,14 +266,42 @@ describe("install details", () => {
     }
   });
 
-  test("an export stored in Git LFS is refused with a hint", async () => {
+  const lfs = (() => {
+    try {
+      execFileSync("git", ["lfs", "version"], { env: { ...process.env, PATH: `${process.env.PATH}:/opt/homebrew/bin:/usr/local/bin` }, stdio: "ignore" });
+      return test;
+    } catch {
+      return test.skip;
+    }
+  })();
+
+  lfs("an export stored in Git LFS is fetched through LFS and cached by its oid", async () => {
     const pub = createPublisher();
+    pub.git(["lfs", "install", "--local"]);
+    pub.git(["lfs", "track", "*.png"]);
     pub.publish({ "exports/icon.png": RED });
-    pub.write("exports/icon.png", `version https://git-lfs.github.com/spec/v1\noid sha256:${"a".repeat(64)}\nsize 12\n`);
-    pub.commitAll("lfs");
+    expect(pub.git(["show", "HEAD:exports/icon.png"])).toMatch(/^version https:\/\/git-lfs/);
     const c = project(pub);
     try {
-      await expect(installDeps(c.dir, c.manifest, emptyLock("t"))).rejects.toThrow(/Git LFS/);
+      const lock = emptyLock("t");
+      const s = await installDeps(c.dir, c.manifest, lock);
+      expect(s.fetched).toBe(1);
+      expect(readFileSync(join(c.dir, "imports/pub/icon.png")).equals(RED)).toBe(true);
+      expect(lock.dependencies.pub.imports["exports/icon.png"].sha256).toBe(sha(RED));
+    } finally {
+      c.cleanup();
+      pub.cleanup();
+    }
+  });
+
+  test("a malformed LFS pointer is a clear error", async () => {
+    const pub = createPublisher();
+    pub.publish({ "exports/icon.png": RED });
+    pub.write("exports/icon.png", "version https://git-lfs.github.com/spec/v1\nsize 12\n");
+    pub.commitAll("bad pointer");
+    const c = project(pub);
+    try {
+      await expect(installDeps(c.dir, c.manifest, emptyLock("t"))).rejects.toThrow(/Git LFS pointer without a sha256 oid and size/);
     } finally {
       c.cleanup();
       pub.cleanup();

@@ -33,7 +33,7 @@ One project can build from the exports of others. The typical case is an ads rep
 
 ## Use imports in templates
 
-`install` (which `render` and `dev` run first) restores each import into `imports/<dependency>/`, dropping a leading `exports/`, and adds `imports/` to `.gitignore`. Templates reference them as plain files:
+`install` (which `render` and `dev` run first) restores each import into `imports/<dependency>/`, dropping a leading `exports/` and writing each `..` as `_up` (so an Xcode icon at `../apps/ios/...` lands under `_up/apps/ios/...`), and adds `imports/` to `.gitignore`. Templates reference them as plain files:
 
 ```html
 <img src="../imports/tax-days/icon/1024.png">
@@ -53,7 +53,7 @@ The commit says where a file came from; its hash says what it is. `install` work
 
 When the lock already covers `assets.json` and every file is cached, `install` makes no network calls at all. The cache lives in `~/.cache/open-assets` (or `$XDG_CACHE_HOME/open-assets`, or `OPEN_ASSETS_CACHE_DIR`). In CI, cache that folder keyed by the hash of `assets.lock`.
 
-Exports stored in Git LFS are not supported yet. Exports whose inputs are not in the publisher's repo (gitignored UI-test captures, for example) cannot be rendered on demand; the publisher has to commit those exports.
+Exports stored in Git LFS are fetched one object at a time through `git lfs`, which must be installed (`brew install git-lfs`). An LFS pointer's oid is the file's sha256, so a cached object is used without fetching. Exports whose inputs are not in the publisher's repo (gitignored UI-test captures, for example) cannot be rendered on demand; the publisher has to commit those exports.
 
 ## What the lock records
 
