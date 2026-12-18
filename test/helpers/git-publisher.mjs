@@ -2,6 +2,7 @@ import { execFileSync } from "child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from "fs";
 import { join, dirname } from "path";
 import { tmpdir } from "os";
+import { pathToFileURL } from "url";
 import { deflateSync, crc32 } from "zlib";
 import { createHash } from "crypto";
 
@@ -66,7 +67,7 @@ export function createPublisher({ sub = "" } = {}) {
 
   return {
     dir,
-    url: `file://${dir}`,
+    url: pathToFileURL(dir).href,
     git: (args) => git(dir, args),
     write,
     /**
