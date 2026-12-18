@@ -96,6 +96,7 @@ Renders the collection's **first** template (no localization) once per mipmap de
 - Respects `--template`. Runs on every render (no cache). Missing source files are skipped silently.
 - Reported in `--json` as `type: "copy-<format>"`.
 - In the dev viewer it adds a download button per matching template.
+- Recorded in `assets.lock` with the source's sha256 and a `copy` field naming the source, so `check` fails when the source or the copy changes, and other repos can [import](/concepts/dependencies) the copy. Use it to publish raw files ads need, such as an SVG logo or an unframed app screenshot (`"format": "png"`).
 
 Separately, any SVG template rendered at exactly its source size also gets a `.svg` copy written beside that PNG, with no `copy-source` entry needed.
 

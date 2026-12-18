@@ -57,10 +57,11 @@ describe("import paths", () => {
   test("outputs outside the publisher folder stay inside the dependency folder", async () => {
     const { importPath } = await import("../lib/deps.mjs");
     const m = { importsDir: "imports" };
-    expect(importPath("/p", m, "td", "../apps/ios/AppIcon.appiconset/AppIcon.png")).toBe("/p/imports/td/_up/apps/ios/AppIcon.appiconset/AppIcon.png");
-    expect(importPath("/p", m, "td", "../../../../etc/x.png")).toBe("/p/imports/td/_up/_up/_up/_up/etc/x.png");
-    expect(importPath("/p", m, "td", "/abs/./x.png")).toBe("/p/imports/td/abs/x.png");
-    expect(importPath("/p", m, "td", "exports/icon/1024.png")).toBe("/p/imports/td/icon/1024.png");
+    const at = (...parts) => join("/p", "imports", "td", ...parts);
+    expect(importPath("/p", m, "td", "../apps/ios/AppIcon.appiconset/AppIcon.png")).toBe(at("_up", "apps", "ios", "AppIcon.appiconset", "AppIcon.png"));
+    expect(importPath("/p", m, "td", "../../../../etc/x.png")).toBe(at("_up", "_up", "_up", "_up", "etc", "x.png"));
+    expect(importPath("/p", m, "td", "/abs/./x.png")).toBe(at("abs", "x.png"));
+    expect(importPath("/p", m, "td", "exports/icon/1024.png")).toBe(at("icon", "1024.png"));
   });
 
   test("an Xcode icon output recorded as ../ is imported from the repo and restored safely", async () => {
@@ -580,16 +581,22 @@ describe("review page without rendering", () => {
 
   test("escapes names in the page", async () => {
     const pub = createPublisher();
-    pub.publish({ "exports/<b>.png": RED });
+    // < and > are not allowed in Windows file names; & and ' are, and need escaping too.
+    const name = process.platform === "win32" ? "exports/a&b'.png" : "exports/<b>.png";
+    pub.publish({ [name]: RED });
     const c = project(pub);
     try {
       const lock = emptyLock("t");
       await installDeps(c.dir, c.manifest, lock);
-      pub.publish({ "exports/<b>.png": TALL });
+      pub.publish({ [name]: TALL });
       applyUpgrade(lock, await planUpgrade(c.dir, c.manifest, lock));
       const html = readFileSync((await buildReview(c.dir, c.manifest, lock)).path, "utf-8");
-      expect(html).toMatch(/&lt;b&gt;.png/);
-      expect(html).not.toMatch(/<b>\.png/);
+      if (process.platform === "win32") {
+        expect(html).toMatch(/a&amp;b&#39;\.png/);
+      } else {
+        expect(html).toMatch(/&lt;b&gt;.png/);
+        expect(html).not.toMatch(/<b>\.png/);
+      }
     } finally {
       c.cleanup();
       pub.cleanup();

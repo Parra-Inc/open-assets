@@ -771,7 +771,7 @@ Export entries with a `type` field are outputs. `xcode` and `android` are cached
 |------|--------|-------------|
 | `xcode` | `{ "type": "xcode", "path": "..." }` | Render the collection's first template at its source size into the `.appiconset`, replacing `Contents.json` with a single universal iOS entry and deleting other PNG/JPG files in that folder |
 | `android` | `{ "type": "android", "path": "app/src/main/res" }` | Render the collection's first template into `mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png` (48 to 192px). Options: `name` (default `ic_launcher`), `round: true` adds `ic_launcher_round.png` at every density, `playStore: true` adds a 512px `ic_launcher-playstore.png` |
-| `copy-source` | `{ "type": "copy-source", "format": "svg" }` | Copy source files into `exports/{collection}/` |
+| `copy-source` | `{ "type": "copy-source", "format": "svg" }` | Copy source files into `exports/{collection}/`, recorded in `assets.lock` so other repos can import them (any format, e.g. `"png"` for a raw screenshot) |
 
 ### Shared Components
 
