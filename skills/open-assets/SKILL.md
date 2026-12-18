@@ -83,7 +83,7 @@ Export entries with a `type` field are outputs, cached in `assets.lock` like ima
 |------|--------|-------------|
 | `xcode` | `{ "type": "xcode", "path": "..." }` | Render icon and write to Xcode asset catalog |
 | `android` | `{ "type": "android", "path": "app/src/main/res", "round": true, "playStore": true }` | Render icon to `mipmap-{mdpi..xxxhdpi}/ic_launcher.png` (48 to 192px); `round` adds `_round`, `playStore` adds a 512px icon |
-| `copy-source` | `{ "type": "copy-source", "format": "svg" }` | Copy source files to export directory |
+| `copy-source` | `{ "type": "copy-source", "format": "svg" }` | Copy source files to export directory, recorded in `assets.lock` so other repos can import them. Any format: `"png"` publishes a raw screenshot, `"svg"` a logo |
 
 Add `"$schema": "https://unpkg.com/@open-assets/open-assets/schema/assets.schema.json"` at the top of `assets.json` for editor validation.
 
