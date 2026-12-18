@@ -3,7 +3,7 @@ import { join, resolve } from "path";
 import { fileURLToPath } from "url";
 import { renderAssets } from "../lib/render.mjs";
 import { checkAssets, formatCheck } from "../lib/check.mjs";
-import { saveLock, LOCKFILE_VERSION } from "../lib/cache.mjs";
+import { saveLock, LOCKFILE_VERSION_DEPS } from "../lib/cache.mjs";
 import { createSkipProject, skipManifest, skipDeps, out } from "./helpers/skip-fixture.mjs";
 import { runCli } from "./helpers/run-cli.mjs";
 
@@ -85,7 +85,7 @@ describe("checkAssets", () => {
   });
 
   test("fails when the lock is newer than this CLI", () => {
-    writeFileSync(join(dir, "assets.lock"), JSON.stringify({ lockfileVersion: LOCKFILE_VERSION + 1, tool: "9.9.9" }));
+    writeFileSync(join(dir, "assets.lock"), JSON.stringify({ lockfileVersion: LOCKFILE_VERSION_DEPS + 1, tool: "9.9.9" }));
     expect(check().message).toMatch(/written by open-assets 9\.9\.9/);
   });
 

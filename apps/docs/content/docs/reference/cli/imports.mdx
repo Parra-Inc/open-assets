@@ -1,0 +1,17 @@
+---
+title: open-assets imports
+description: "List the output paths another repo publishes at the tip of a ref, by dependency name or git URL, to write the import globs in assets.json dependencies."
+---
+
+<CliUsage command="imports" />
+
+```bash
+open-assets imports tax-days
+open-assets imports github:Parra-Inc/hostbird --path marketing --ref v2.1
+```
+
+Prints one output path per line, as recorded in that repo's `assets.lock`.
+
+## Options
+
+<CliOptions command="imports" />

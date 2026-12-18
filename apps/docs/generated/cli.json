@@ -464,5 +464,263 @@
       }
     ],
     "options": []
+  },
+  {
+    "command": "install",
+    "usage": "open-assets install [options] [dir]",
+    "description": "Restore imports from other repos into the imports directory, using assets.lock",
+    "arguments": [
+      {
+        "name": "dir",
+        "description": "Project directory containing assets.json",
+        "env": null,
+        "default": "."
+      }
+    ],
+    "options": [
+      {
+        "flags": "--config <path>",
+        "description": "Path to config file",
+        "env": "OPEN_ASSETS_CONFIG",
+        "default": "assets.json"
+      },
+      {
+        "flags": "--json",
+        "description": "Output results as JSON",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "-q, --quiet",
+        "description": "Suppress progress logs",
+        "env": null,
+        "default": null
+      }
+    ]
+  },
+  {
+    "command": "add-dep",
+    "usage": "open-assets add-dep [options] <name> <git>",
+    "description": "Add another repo as a dependency and install its imports",
+    "arguments": [
+      {
+        "name": "name",
+        "description": "Short name used in import paths (imports/<name>/...)",
+        "env": null,
+        "default": null
+      },
+      {
+        "name": "git",
+        "description": "Git URL or github:Org/repo",
+        "env": null,
+        "default": null
+      }
+    ],
+    "options": [
+      {
+        "flags": "--import <globs...>",
+        "description": "Publisher output paths to import, as globs (e.g. exports/icon/1024.png 'exports/screenshots/**')",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "--ref <ref>",
+        "description": "Branch, tag or commit to follow",
+        "env": null,
+        "default": "main"
+      },
+      {
+        "flags": "--path <dir>",
+        "description": "Folder of the publisher's assets.json inside its repo",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "-C, --dir <dir>",
+        "description": "Project directory containing assets.json",
+        "env": null,
+        "default": "."
+      },
+      {
+        "flags": "--force",
+        "description": "Replace an existing dependency with the same name",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "--config <path>",
+        "description": "Path to config file",
+        "env": "OPEN_ASSETS_CONFIG",
+        "default": "assets.json"
+      }
+    ]
+  },
+  {
+    "command": "imports",
+    "usage": "open-assets imports [options] <git>",
+    "description": "List the outputs a dependency publishes at the tip of its ref, to write import",
+    "arguments": [
+      {
+        "name": "git",
+        "description": "A dependency name from assets.json, a git URL, or github:Org/repo",
+        "env": null,
+        "default": null
+      }
+    ],
+    "options": [
+      {
+        "flags": "--ref <ref>",
+        "description": "Branch, tag or commit",
+        "env": null,
+        "default": "main"
+      },
+      {
+        "flags": "--path <dir>",
+        "description": "Folder of the publisher's assets.json inside its repo",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "-C, --dir <dir>",
+        "description": "Project directory containing assets.json",
+        "env": null,
+        "default": "."
+      },
+      {
+        "flags": "--config <path>",
+        "description": "Path to config file",
+        "env": "OPEN_ASSETS_CONFIG",
+        "default": "assets.json"
+      }
+    ]
+  },
+  {
+    "command": "outdated",
+    "usage": "open-assets outdated [options] [deps...]",
+    "description": "List dependencies whose ref has moved, and how many imports changed or need",
+    "arguments": [
+      {
+        "name": "deps",
+        "description": "Only these dependencies",
+        "env": null,
+        "default": null
+      }
+    ],
+    "options": [
+      {
+        "flags": "-C, --dir <dir>",
+        "description": "Project directory containing assets.json",
+        "env": null,
+        "default": "."
+      },
+      {
+        "flags": "--config <path>",
+        "description": "Path to config file",
+        "env": "OPEN_ASSETS_CONFIG",
+        "default": "assets.json"
+      },
+      {
+        "flags": "--json",
+        "description": "Output results as JSON",
+        "env": null,
+        "default": null
+      }
+    ]
+  },
+  {
+    "command": "upgrade",
+    "usage": "open-assets upgrade [options] [deps...]",
+    "description": "Move dependencies to the latest commit of their ref. Pixel-only changes apply;",
+    "arguments": [
+      {
+        "name": "deps",
+        "description": "Only these dependencies",
+        "env": null,
+        "default": "all"
+      }
+    ],
+    "options": [
+      {
+        "flags": "--all",
+        "description": "Upgrade every dependency (the default when none are named)",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "--accept <imports...>",
+        "description": "Accept held imports, as dep:path (globs allowed, dep alone accepts all of it)",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "--accept-all",
+        "description": "Accept every held import",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "--dry-run",
+        "description": "Show what would change without writing anything",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "-C, --dir <dir>",
+        "description": "Project directory containing assets.json",
+        "env": null,
+        "default": "."
+      },
+      {
+        "flags": "--config <path>",
+        "description": "Path to config file",
+        "env": "OPEN_ASSETS_CONFIG",
+        "default": "assets.json"
+      },
+      {
+        "flags": "--json",
+        "description": "Output results as JSON",
+        "env": null,
+        "default": null
+      }
+    ]
+  },
+  {
+    "command": "review",
+    "usage": "open-assets review [options] [dir]",
+    "description": "Open a page comparing each held import with its proposed change, and every",
+    "arguments": [
+      {
+        "name": "dir",
+        "description": "Project directory containing assets.json",
+        "env": null,
+        "default": "."
+      }
+    ],
+    "options": [
+      {
+        "flags": "--no-render",
+        "description": "Skip rendering affected outputs before and after",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "--no-open",
+        "description": "Write the page without opening it",
+        "env": null,
+        "default": null
+      },
+      {
+        "flags": "-o, --output <dir>",
+        "description": "Output directory used by render",
+        "env": "OPEN_ASSETS_OUTPUT",
+        "default": "./exports"
+      },
+      {
+        "flags": "--config <path>",
+        "description": "Path to config file",
+        "env": "OPEN_ASSETS_CONFIG",
+        "default": "assets.json"
+      }
+    ]
   }
 ]

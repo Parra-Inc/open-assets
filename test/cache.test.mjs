@@ -3,6 +3,7 @@ import { join, resolve } from "path";
 import { fileURLToPath } from "url";
 import {
   LOCKFILE_VERSION,
+  LOCKFILE_VERSION_DEPS,
   RENDERER_VERSION,
   LockfileError,
   FileHasher,
@@ -244,10 +245,10 @@ describe("lockfile versioning", () => {
   });
 
   test("a lock from a newer open-assets is refused and left untouched", () => {
-    const newer = JSON.stringify({ lockfileVersion: LOCKFILE_VERSION + 1, tool: "9.0.0", outputs: {} });
+    const newer = JSON.stringify({ lockfileVersion: LOCKFILE_VERSION_DEPS + 1, tool: "9.0.0", outputs: {} });
     const { dir, cleanup } = createTmpProject(null, { "assets.lock": newer });
     try {
-      expect(() => loadLock(dir, "0.6.0")).toThrow(/written by open-assets 9\.0\.0.*reads up to v2.*@latest/s);
+      expect(() => loadLock(dir, "0.6.0")).toThrow(/written by open-assets 9\.0\.0.*reads up to v3.*@latest/s);
       expect(readFileSync(join(dir, "assets.lock"), "utf-8")).toBe(newer);
     } finally {
       cleanup();

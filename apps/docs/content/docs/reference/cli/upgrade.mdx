@@ -1,0 +1,28 @@
+---
+title: open-assets upgrade
+description: "Move asset dependencies to their latest commit. Pixel-only changes apply; size, format or transparency changes and removals are held until you accept them."
+---
+
+<CliUsage command="upgrade" />
+
+```bash
+open-assets upgrade                     # every dependency
+open-assets upgrade tax-days            # one
+open-assets upgrade --dry-run
+open-assets upgrade --accept tax-days:screenshots/**
+open-assets upgrade --accept-all
+```
+
+```text
+  tax-days  exports/screenshots/en/iphone-6.9/01-hero.png  needs review  held     1320×2868 → 1290×2796
+  tax-days  exports/icon/1024.png                          content       applied
+
+  4 unchanged
+  1 held on the old commit. Review: open-assets review
+```
+
+`--accept` on its own works offline: it applies changes an earlier `upgrade` held. Selectors are `dep`, `dep:path` or `dep:glob`, with or without the leading `exports/`. See [Upgrading](/concepts/dependencies#upgrading) for the buckets.
+
+## Options
+
+<CliOptions command="upgrade" />

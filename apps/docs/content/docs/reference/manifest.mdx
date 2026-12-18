@@ -63,6 +63,9 @@ The real file must be strict JSON (no comments).
     publicDir: { type: 'string', description: 'Folder (relative to the project) served at / by dev and watched for reload. Not used by render, which loads templates from file://.' },
     command: { type: 'string', description: 'The render command, for automation tools and CI. Not read by the CLI.' },
     tags: { type: '{ id: string; label: string }[]', description: 'Tag registry. list prints the ids. add collection appends new tags here. Filtering uses collection tags, not this list.' },
+    dependencies: { type: 'Record<string, Dependency>', description: 'Other git repos whose exports this project imports: { git, ref?, path?, imports }. See Importing from other repos.' },
+    importsDir: { type: 'string', description: 'Gitignored folder imports are restored into, as imports/<dependency>/<path>.', default: "'imports'" },
+    review: { type: '{ dimensions?, format?, alpha?, bytesChange? }', description: 'Which upstream changes upgrade holds for review. Booleans default to true; bytesChange is a fraction, default 0.5, false to turn off.' },
     defaultLocalization: { type: 'string', description: 'Locale the dev viewer starts on, when the collection defines it. Falls back to the file sourceLanguage, then en.' },
   }}
 />

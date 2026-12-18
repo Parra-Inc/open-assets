@@ -12,6 +12,33 @@
     "publicDir": { "type": "string", "description": "Directory for shared assets, served by the dev server." },
     "command": { "type": "string", "description": "Export command for automation tools and CI." },
     "defaultLocalization": { "type": "string", "description": "Locale the dev server previews first." },
+    "importsDir": { "type": "string", "description": "Gitignored folder where imports from other repos are restored (default imports). Templates reference them as imports/<dependency>/<path>." },
+    "dependencies": {
+      "type": "object",
+      "description": "Other git repos whose rendered exports this project imports, keyed by a short name.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["git", "imports"],
+        "additionalProperties": false,
+        "properties": {
+          "git": { "type": "string", "description": "Git URL, or github:Org/repo." },
+          "ref": { "type": "string", "description": "Branch, tag or full commit sha to follow (default main). assets.lock pins the exact commit." },
+          "path": { "type": "string", "description": "Folder of the publisher's assets.json inside its repo, when it is not the repo root." },
+          "imports": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Globs over the publisher's assets.lock output paths, e.g. exports/icon/1024.png or exports/screenshots/**." }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "description": "Which upstream changes `open-assets upgrade` holds for manual review instead of applying.",
+      "additionalProperties": false,
+      "properties": {
+        "dimensions": { "type": "boolean", "description": "Hold when width or height changes (default true)." },
+        "format": { "type": "boolean", "description": "Hold when the file format changes (default true)." },
+        "alpha": { "type": "boolean", "description": "Hold when transparency is added or removed (default true)." },
+        "bytesChange": { "type": ["number", "boolean"], "description": "Hold when file size changes by more than this fraction (default 0.5). false turns it off." }
+      }
+    },
     "tags": {
       "type": "array",
       "description": "Tag definitions for grouping collections.",

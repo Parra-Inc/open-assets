@@ -1,0 +1,17 @@
+---
+title: open-assets review
+description: "Open a page comparing each held import with its proposed change, plus every output that uses it, rendered both ways with the share of pixels that changed."
+---
+
+<CliUsage command="review" />
+
+```bash
+open-assets review
+open-assets review --no-render --no-open
+```
+
+Writes `.open-assets/review/index.html`. For each held import: the current and proposed file with their sizes, the reasons it was held, the outputs that use it, and (unless `--no-render`) each of those outputs rendered with the current and the proposed import at preview size, with the share of pixels that changed. Accept with `open-assets upgrade --accept`.
+
+## Options
+
+<CliOptions command="review" />
