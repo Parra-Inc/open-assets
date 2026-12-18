@@ -952,7 +952,7 @@ One repo can build from the exports of others. An ads repo, say, imports each ap
 - `path` is the folder of the publisher's `assets.json`, when it is not the repo root.
 - `imports` are globs over the output paths in the publisher's `assets.lock`. List them with `open-assets imports <dep>`.
 
-Imports are restored into `imports/<dep>/`, with the leading `exports/` dropped, and `imports/` is added to `.gitignore`. Templates use them like any local file:
+Imports are restored into `imports/<dep>/`, with the leading `exports/` dropped (an output outside the publisher's folder, like an Xcode icon at `../apps/ios/...`, lands under `imports/<dep>/_up/apps/ios/...`), and `imports/` is added to `.gitignore`. Templates use them like any local file:
 
 ```html
 <img src="../imports/tax-days/icon/1024.png">

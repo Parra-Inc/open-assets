@@ -33,7 +33,7 @@ One project can build from the exports of others. The typical case is an ads rep
 
 ## Use imports in templates
 
-`install` (which `render` and `dev` run first) restores each import into `imports/<dependency>/`, dropping a leading `exports/`, and adds `imports/` to `.gitignore`. Templates reference them as plain files:
+`install` (which `render` and `dev` run first) restores each import into `imports/<dependency>/`, dropping a leading `exports/` and writing each `..` as `_up` (so an Xcode icon at `../apps/ios/...` lands under `_up/apps/ios/...`), and adds `imports/` to `.gitignore`. Templates reference them as plain files:
 
 ```html
 <img src="../imports/tax-days/icon/1024.png">
