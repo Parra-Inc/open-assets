@@ -52,6 +52,14 @@ program
       process.exit(1);
     }
 
+    try {
+      const { prepareImports } = await import("../lib/deps-cli.mjs");
+      await prepareImports(projectDir, loadConfig(projectDir, opts.config), pkg.version, opts.quiet ? undefined : console.log);
+    } catch (err) {
+      console.error(`Error: ${err.message}`);
+      process.exit(1);
+    }
+
     // CI mode implies quiet + no-open
     if (opts.ci) {
       opts.quiet = true;
@@ -120,6 +128,13 @@ program
 
     // --json owns stdout, so progress logs would corrupt it
     const log = opts.quiet || opts.json ? undefined : (msg) => console.log(msg);
+    try {
+      const { prepareImports } = await import("../lib/deps-cli.mjs");
+      await prepareImports(projectDir, manifest, pkg.version, log);
+    } catch (err) {
+      console.error(`Error: ${err.message}`);
+      process.exit(1);
+    }
     const deps = {
       renderVariants: renderer.renderVariants,
       runXcodeOutput: renderer.runXcodeOutput,
@@ -165,7 +180,7 @@ program
       if (result.adopted > 0) parts.push(`${result.adopted} kept without re-rendering`);
       console.log(`\nDone. ${parts.join(", ")} in ${result.elapsed}.`);
       if (result.migratedFrom) {
-        console.log(`Upgraded assets.lock v${result.migratedFrom} → v2, commit it.`);
+        console.log(`Upgraded assets.lock from v${result.migratedFrom}, commit it.`);
       }
     }
   });
@@ -442,6 +457,161 @@ add
   .action(async (dir, opts) => {
     const { addSize } = await import("../lib/add.mjs");
     await addSize(resolve(dir), opts.config);
+  });
+
+// ── dependencies ────────────────────────────────────────────────────────────
+
+async function depsCommand(dir, opts, fn) {
+  const { loadConfig } = await import("../lib/manifest.mjs");
+  const projectDir = resolve(dir);
+  let manifest;
+  try {
+    manifest = loadConfig(projectDir, opts.config);
+  } catch (err) {
+    console.error(`Error: ${err.message}`);
+    process.exit(1);
+  }
+  const log = opts.quiet || opts.json ? undefined : (msg) => console.log(msg);
+  try {
+    await fn(projectDir, manifest, log);
+  } catch (err) {
+    console.error(`Error: ${err.message}`);
+    process.exit(1);
+  }
+}
+
+program
+  .command("install")
+  .description("Restore imports from other repos into the imports directory, using assets.lock (no network when everything is cached)")
+  .argument("[dir]", "Project directory containing assets.json", ".")
+  .option("--config <path>", "Path to config file (env: OPEN_ASSETS_CONFIG)", env("OPEN_ASSETS_CONFIG", "assets.json"))
+  .option("--json", "Output results as JSON")
+  .option("-q, --quiet", "Suppress progress logs")
+  .action((dir, opts) =>
+    depsCommand(dir, opts, async (projectDir, manifest, log) => {
+      const { runInstall, formatInstall } = await import("../lib/deps-cli.mjs");
+      const r = await runInstall(projectDir, manifest, pkg.version, log);
+      if (opts.json) console.log(JSON.stringify(r, null, 2));
+      else if (!opts.quiet) console.log(formatInstall(r));
+    })
+  );
+
+program
+  .command("add-dep")
+  .description("Add another repo as a dependency and install its imports")
+  .argument("<name>", "Short name used in import paths (imports/<name>/...)")
+  .argument("<git>", "Git URL or github:Org/repo")
+  .option("--import <globs...>", "Publisher output paths to import, as globs (e.g. exports/icon/1024.png 'exports/screenshots/**')")
+  .option("--ref <ref>", "Branch, tag or commit to follow", "main")
+  .option("--path <dir>", "Folder of the publisher's assets.json inside its repo")
+  .option("-C, --dir <dir>", "Project directory containing assets.json", ".")
+  .option("--force", "Replace an existing dependency with the same name")
+  .option("--config <path>", "Path to config file (env: OPEN_ASSETS_CONFIG)", env("OPEN_ASSETS_CONFIG", "assets.json"))
+  .action((name, git, opts) =>
+    depsCommand(opts.dir, opts, async (projectDir, _m, log) => {
+      const { runAddDep, formatInstall } = await import("../lib/deps-cli.mjs");
+      const r = await runAddDep(projectDir, opts.config, name, git, opts, pkg.version, log);
+      console.log(formatInstall(r));
+    })
+  );
+
+program
+  .command("outdated")
+  .description("List dependencies whose ref has moved, and how many imports changed or need review")
+  .argument("[deps...]", "Only these dependencies")
+  .option("-C, --dir <dir>", "Project directory containing assets.json", ".")
+  .option("--config <path>", "Path to config file (env: OPEN_ASSETS_CONFIG)", env("OPEN_ASSETS_CONFIG", "assets.json"))
+  .option("--json", "Output results as JSON")
+  .action((only, opts) =>
+    depsCommand(opts.dir, opts, async (projectDir, manifest, log) => {
+      const { runOutdated, formatOutdated } = await import("../lib/deps-cli.mjs");
+      const report = await runOutdated(projectDir, manifest, pkg.version, { only, log });
+      if (opts.json) console.log(JSON.stringify(report, null, 2));
+      else console.log(formatOutdated(report));
+    })
+  );
+
+program
+  .command("upgrade")
+  .description("Move dependencies to the latest commit of their ref. Pixel-only changes apply; size, format or transparency changes are held for review")
+  .argument("[deps...]", "Only these dependencies (default: all)")
+  .option("--all", "Upgrade every dependency (the default when none are named)")
+  .option("--accept <imports...>", "Accept held imports, as dep:path (globs allowed, dep alone accepts all of it)")
+  .option("--accept-all", "Accept every held import")
+  .option("--dry-run", "Show what would change without writing anything")
+  .option("-C, --dir <dir>", "Project directory containing assets.json", ".")
+  .option("--config <path>", "Path to config file (env: OPEN_ASSETS_CONFIG)", env("OPEN_ASSETS_CONFIG", "assets.json"))
+  .option("--json", "Output results as JSON")
+  .action((only, opts) =>
+    depsCommand(opts.dir, opts, async (projectDir, manifest, log) => {
+      const { runUpgrade, formatUpgrade } = await import("../lib/deps-cli.mjs");
+      // --accept on its own reviews what an earlier upgrade held, offline.
+      const acceptOnly = (opts.acceptAll || (opts.accept && opts.accept.length > 0)) && only.length === 0 && !opts.all;
+      const r = await runUpgrade(projectDir, manifest, pkg.version, { only, accept: opts.accept, acceptAll: opts.acceptAll, dryRun: opts.dryRun, acceptOnly, log });
+      if (opts.json) console.log(JSON.stringify(r, null, 2));
+      else console.log(formatUpgrade(r));
+    })
+  );
+
+program
+  .command("review")
+  .description("Open a page comparing each held import with its proposed change, and every output that uses it, rendered both ways")
+  .argument("[dir]", "Project directory containing assets.json", ".")
+  .option("--no-render", "Skip rendering affected outputs before and after")
+  .option("--no-open", "Write the page without opening it")
+  .option("-o, --output <dir>", "Output directory used by render (env: OPEN_ASSETS_OUTPUT)", env("OPEN_ASSETS_OUTPUT", "./exports"))
+  .option("--config <path>", "Path to config file (env: OPEN_ASSETS_CONFIG)", env("OPEN_ASSETS_CONFIG", "assets.json"))
+  .action((dir, opts) =>
+    depsCommand(dir, opts, async (projectDir, manifest) => {
+      const { loadLock } = await import("../lib/cache.mjs");
+      const { buildReview } = await import("../lib/review.mjs");
+      const renderer = opts.render ? await import("../lib/renderer.mjs") : null;
+      const { lock } = loadLock(projectDir, pkg.version);
+      let r;
+      try {
+        r = await buildReview(projectDir, manifest, lock, { render: opts.render, renderer, output: opts.output });
+      } finally {
+        if (renderer) await renderer.closeBrowser();
+      }
+      if (!r.path) {
+        console.log("\n  Nothing is held for review.\n");
+        return;
+      }
+      console.log(`\n  ${r.items.length} held import(s). Review page: ${r.path}\n`);
+      for (const it of r.items) console.log(`  ${it.dep}:${it.rel}  ${it.pending.reasons.join("; ")}  (${it.outputs.length} output(s))`);
+      console.log(`\n  Accept with: open-assets upgrade --accept <dep:path>   or   --accept-all\n`);
+      if (opts.open) {
+        const open = (await import("open")).default;
+        await open(r.path);
+      }
+    })
+  );
+
+program
+  .command("imports")
+  .description("List the outputs a dependency publishes at the tip of its ref, to write import globs")
+  .argument("<git>", "A dependency name from assets.json, a git URL, or github:Org/repo")
+  .option("--ref <ref>", "Branch, tag or commit", "main")
+  .option("--path <dir>", "Folder of the publisher's assets.json inside its repo")
+  .option("-C, --dir <dir>", "Project directory containing assets.json", ".")
+  .option("--config <path>", "Path to config file (env: OPEN_ASSETS_CONFIG)", env("OPEN_ASSETS_CONFIG", "assets.json"))
+  .action(async (target, opts) => {
+    const { listAvailable } = await import("../lib/deps-cli.mjs");
+    const { loadConfig } = await import("../lib/manifest.mjs");
+    let dep = { name: "dep", git: target, ref: opts.ref, path: opts.path };
+    try {
+      const m = loadConfig(resolve(opts.dir), opts.config);
+      const d = (m.dependencies || {})[target];
+      if (d) dep = { name: target, git: d.git, ref: d.ref || "main", path: d.path };
+    } catch {
+      // No project here: treat the argument as a git URL.
+    }
+    try {
+      for (const p of listAvailable(dep)) console.log(p);
+    } catch (err) {
+      console.error(`Error: ${err.message}`);
+      process.exit(1);
+    }
   });
 
 // ── skills ──────────────────────────────────────────────────────────────────
