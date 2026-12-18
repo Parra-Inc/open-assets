@@ -266,14 +266,42 @@ describe("install details", () => {
     }
   });
 
-  test("an export stored in Git LFS is refused with a hint", async () => {
+  const lfs = (() => {
+    try {
+      execFileSync("git", ["lfs", "version"], { env: { ...process.env, PATH: `${process.env.PATH}:/opt/homebrew/bin:/usr/local/bin` }, stdio: "ignore" });
+      return test;
+    } catch {
+      return test.skip;
+    }
+  })();
+
+  lfs("an export stored in Git LFS is fetched through LFS and cached by its oid", async () => {
     const pub = createPublisher();
+    pub.git(["lfs", "install", "--local"]);
+    pub.git(["lfs", "track", "*.png"]);
     pub.publish({ "exports/icon.png": RED });
-    pub.write("exports/icon.png", `version https://git-lfs.github.com/spec/v1\noid sha256:${"a".repeat(64)}\nsize 12\n`);
-    pub.commitAll("lfs");
+    expect(pub.git(["show", "HEAD:exports/icon.png"])).toMatch(/^version https:\/\/git-lfs/);
     const c = project(pub);
     try {
-      await expect(installDeps(c.dir, c.manifest, emptyLock("t"))).rejects.toThrow(/Git LFS/);
+      const lock = emptyLock("t");
+      const s = await installDeps(c.dir, c.manifest, lock);
+      expect(s.fetched).toBe(1);
+      expect(readFileSync(join(c.dir, "imports/pub/icon.png")).equals(RED)).toBe(true);
+      expect(lock.dependencies.pub.imports["exports/icon.png"].sha256).toBe(sha(RED));
+    } finally {
+      c.cleanup();
+      pub.cleanup();
+    }
+  });
+
+  test("a malformed LFS pointer is a clear error", async () => {
+    const pub = createPublisher();
+    pub.publish({ "exports/icon.png": RED });
+    pub.write("exports/icon.png", "version https://git-lfs.github.com/spec/v1\nsize 12\n");
+    pub.commitAll("bad pointer");
+    const c = project(pub);
+    try {
+      await expect(installDeps(c.dir, c.manifest, emptyLock("t"))).rejects.toThrow(/Git LFS pointer without a sha256 oid and size/);
     } finally {
       c.cleanup();
       pub.cleanup();
