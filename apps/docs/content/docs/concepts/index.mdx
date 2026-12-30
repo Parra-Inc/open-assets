@@ -1,0 +1,18 @@
+---
+title: Concepts
+description: "The ideas behind Open Assets: collections, templates, shared components, sizing, outputs, tags, the lockfile, imports from other repos and the public folder."
+---
+
+Start with collections and templates. The other pages build on those two.
+
+<Cards>
+  <Card title="Collections" href="/concepts/collections" description="A collection groups templates that share one source size and one list of export sizes." />
+  <Card title="Templates" href="/concepts/templates" description="Templates are HTML or SVG files rendered by headless Chromium." />
+  <Card title="Shared components" href="/concepts/components" description="Reuse a logo, device frame or badge across templates with oa-include." />
+  <Card title="Sizing" href="/concepts/sizing" description="How Open Assets scales a template from its source size to each export size with CSS zoom in Chromium, what happens when aspect ratios differ, and borderRadius." />
+  <Card title="Outputs" href="/concepts/outputs" description="Where Open Assets writes rendered images: export sizes, the default folder layout, outFile with template and locale placeholders, JPEG, Xcode and copy-source." />
+  <Card title="Tags" href="/concepts/tags" description="Tags group collections so you can render or list a subset with --tag." />
+  <Card title="The lockfile" href="/concepts/lockfile" description="How assets.lock makes renders incremental: render keys, per-locale strings and captures, identical-locale copies, versioning, --explain, and why to commit it." />
+  <Card title="Importing from other repos" href="/concepts/dependencies" description="Import rendered exports from other git repos by commit: a content-addressed cache, gitignored exports rendered on demand, and upgrades that flag shape changes." />
+  <Card title="The public directory" href="/concepts/public-dir" description="How publicDir holds shared logos, photos, fonts and UI test captures, how the dev server serves and watches it, and how to reference it so render resolves." />
+</Cards>
