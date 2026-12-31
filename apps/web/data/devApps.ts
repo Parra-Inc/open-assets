@@ -9,6 +9,7 @@
 
 export interface DevApp {
   key: string
+  /** The app's current App Store name. */
   title: string
   tagline: string
   icon: string
@@ -21,7 +22,7 @@ export interface DevApp {
 export const devApps: DevApp[] = [
   {
     key: 'claude-drops',
-    title: 'Claude Drops',
+    title: 'Drops for Claude Code',
     tagline: 'A push alert and the changelog the minute a new Claude Code version ships.',
     icon: '/img/apps/claude-drops.png',
     appStoreUrl: 'https://apps.apple.com/app/id6760681118',
@@ -30,7 +31,7 @@ export const devApps: DevApp[] = [
   },
   {
     key: 'slash-cards',
-    title: '/cards',
+    title: '/cards: Claude Code Flashcards',
     tagline: 'Flashcards for every Claude Code slash command, so you stop reaching for /help.',
     icon: '/img/apps/cards.png',
     appStoreUrl: 'https://apps.apple.com/app/id6770581039',
@@ -39,7 +40,7 @@ export const devApps: DevApp[] = [
   },
   {
     key: 'claude-prep',
-    title: 'Claude Prep',
+    title: 'Cert Exam Prep for Claude Code',
     tagline: 'Practice exams for the Claude Certified Architect certification.',
     icon: '/img/apps/claude-prep.png',
     appStoreUrl: 'https://apps.apple.com/app/id6790151492',
