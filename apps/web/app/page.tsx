@@ -113,15 +113,13 @@ export default function Home() {
                       href={appStoreCampaignUrl(app.appStoreUrl, 'sponsors', app.key)}
                       {...trackAttrs('sponsor_click', { app: app.key })}
                       className="sponsor"
-                      aria-label={`${app.title} on the App Store`}
+                      aria-label={`Download ${app.title} on the App Store`}
                     >
                       <img src={app.icon} alt="" width={44} height={44} className="sponsor-icon" />
                       <span className="sponsor-body">
-                        <span className="sponsor-name">
-                          {app.title}
-                          <span className="sponsor-store">App Store ↗</span>
-                        </span>
+                        <span className="sponsor-name">{app.title}</span>
                         <span className="sponsor-line">{app.tagline}</span>
+                        <img src="/img/app-store-badge.svg" alt="Download on the App Store" width={120} height={40} className="sponsor-badge" />
                       </span>
                     </a>
                   </li>
